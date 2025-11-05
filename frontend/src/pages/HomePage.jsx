@@ -2,18 +2,15 @@ import Header from "../components/Header.jsx";
 import SearchBar from "../components/SearchBar.jsx";
 
 const HomePage = () => {
-    return (
-        <div className="min-h-screen min-w-screen">
-            <Header />
-
-            <div className="flex-col min-h-screen items-center justify-center">
-                
-                <div className="text-center p-5 text-5xl">TheLibrarium</div>
-                <SearchBar />
-                
-            </div>
-        </div>
-    )
-}
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <div className="flex flex-1 flex-col items-center justify-center">
+        <div className="text-center font-bold p-5 text-7xl">TheLibrarium</div>
+        <SearchBar />
+      </div>
+    </div>
+  );
+};
 
 export default HomePage;
