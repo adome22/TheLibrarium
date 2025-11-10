@@ -6,7 +6,7 @@ import { useState, useEffect } from "react"
 const Header = () => {
     const [isLoggedIn, setLoggedIn] = useState(false);
     return (
-        <header className="border-b">
+        <header className="border-b bg-black text-white">
             <div className="p-4">
                 <div className="flex items-center justify-between">
                     <div className="text-3xl font-bold">The Librarium</div>
