@@ -1,20 +1,74 @@
+import { useState, useEffect} from "react";
+
+const BookCard = ({ book, onClick }) => {
+  // Handle missing images with a fallbackconst imageUrls = [
+  const imageUrls = [
+    book.image_url_l,
+    'https://placehold.co/400x500'
+  ].filter(Boolean);
 
 
-const BookCard = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentUrl, setCurrentUrl] = useState([imageUrls[0]]);
+  
+
+  useEffect(() => {
+    setCurrentUrl(imageUrls[0]);
+    setCurrentImageIndex(0);
+  }, [book]);
+
+  const handleImageLoad = (e) => {
+    const img = e.target;
+
+    if (img.naturalWidth === 1 && img.naturalHeight === 1) {
+      const nextIndex = currentImageIndex + 1;
+      if (nextIndex < imageUrls.length) {
+        setCurrentImageIndex(nextIndex);
+        setCurrentUrl(imageUrls[nextIndex]);
+      }
+    }
+  }
+
+  const handleClick = () => {
+    if (onClick) {
+      onClick(book);
+    }
+  };
 
     return (
-    <div class="max-w-100 bg-white border border-gray-200 rounded-lg shadow-lg shadow-blue-900/100 dark:bg-gray-800 dark:border-gray-700 mx-10 my-15 hover:scale-105 duration-300">
-        <a href="#">
-            <img class="rounded-t-lg object-bottom opacity-80" src="https://www.openculture.com/?attachment_id=56360" alt="book cover" />
-        
-            <div class="p-5">
-                <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Book</h5>
-            <p class="font-normal text-gray-700 dark:text-gray-400">Elmeri Savioja</p>
-            <p class=" font-normal text-gray-700 dark:text-gray-400">2025</p>
+    <div 
+      className="max-w-100 border border-black dark:border-white rounded-lg  mx-5 my-10 hover:scale-105 duration-300 cursor-pointer"
+      onClick={handleClick}
+    >
+      <div className="h-64 overflow-hidden rounded-t-lg">
+        <img
+          className="w-full h-full object-cover opacity-80"
+          src={currentUrl}
+          alt={`Cover of ${book.book_title}`}
+          onLoad={handleImageLoad}
+        />
+      </div>
+
+      <div className="p-4">
+        <h5 className="mb-2 text-lg font-bold tracking-tight text-gray-900 dark:text-white line-clamp-2">
+          {book.book_title}
+        </h5>
+        <p className="font-normal text-gray-700 dark:text-gray-400 mb-1">
+          {book.book_author || 'Unknown Author'}
+        </p>
+        <p className="font-normal text-gray-600 dark:text-gray-500 text-sm">
+          {book.year_of_publication || 'Unknown Year'}
+        </p>
+        {book.publisher && (
+          <p className="font-normal text-gray-500 dark:text-gray-400 text-xs mt-1 line-clamp-1">
+            {book.publisher}
+          </p>
+        )}
             </div>
-        </a>
+
+
     </div>
-    )
-}
+  );
+};
 
 export default BookCard;
