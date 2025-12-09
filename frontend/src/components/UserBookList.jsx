@@ -1,0 +1,148 @@
+import BookCard from "./BookCard";
+import SearchBar from "./SearchBar";
+import { PaginationComp } from "./PaginationComp";
+import { useState, useEffect} from "react";
+
+const UserBookList = () => {
+  const [books, setBooks] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [pagination, setPagination] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1); // Add current page state
+
+  const fetchBooks = async (searchQuery = '', page = 1) => {
+    setLoading(true);
+    setError(null);
+    setCurrentPage(page); // Update current page when fetching
+    
+    try {
+      const baseUrl = 'http://localhost:5000/api/books';
+      const params = new URLSearchParams({
+        page: page.toString(),
+        limit: '9'
+      });
+      
+      if (searchQuery) {
+        params.append('q', searchQuery);
+      }
+
+      const url = `${baseUrl}?${params.toString()}`;
+      
+      console.log('Fetching from:', url);
+
+      const response = await fetch(url);
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const book = await response.json();
+      
+      console.log('API Response:', book);
+      
+      setBooks(book.data || []);
+      setPagination(book.pagination || null);
+      
+    } catch (err) {
+      setError(err.message);
+      console.error('Error fetching books:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSearch = (searchQuery) => {
+    setSearchTerm(searchQuery);
+    setCurrentPage(1); // Reset to first page on new search
+    fetchBooks(searchQuery, 1);
+  };
+
+  const handlePageChange = (page) => {
+    fetchBooks(searchTerm, page);
+    // Scroll to top when changing pages for better UX
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBookClick = (book) => {
+    console.log('Book clicked:', book);
+  };
+
+  useEffect(() => {
+    fetchBooks();
+  }, []);
+
+  return (
+    <div className="container mx-auto px-4 py-8 w-4/5">
+      <div className="mx-5 flex items-center justify-between mb-8">
+        <SearchBar onSearch={handleSearch} isLoading={loading} />
+        {pagination && pagination.total_pages > 1 && (
+            <div className="">
+              <PaginationComp 
+                currentPage={currentPage}
+                totalPages={pagination.total_pages}
+                onPageChange={handlePageChange}
+              />
+            </div>
+          )}
+      </div>
+
+      {error && (
+        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          Error: {error}
+        </div>
+      )}
+
+      {pagination && (
+        <div className="mx-8 text-gray-600 dark:text-gray-400">
+          Showing {(pagination.current_page - 1) * pagination.limit + 1} to {Math.min(pagination.current_page * pagination.limit, pagination.total_items)} of {pagination.total_items} books
+          {searchTerm && ` for "${searchTerm}"`}
+        </div>
+      )}
+
+      {books.length > 0 ? (
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+            {books.map((book) => (
+              <BookCard
+                key={book.isbn}
+                book={book} 
+                onClick={handleBookClick}
+              />
+            ))}
+          </div>
+
+          {pagination && pagination.total_pages > 1 && (
+            <div className="ml-5">
+              <PaginationComp 
+                currentPage={currentPage}
+                totalPages={pagination.total_pages}
+                onPageChange={handlePageChange}
+              />
+            </div>
+          )}
+        </>
+      ) : (
+        !loading && (
+          <div className="text-center py-12">
+            <p className="text-gray-500 text-lg">
+              {searchTerm 
+                ? `No books found for "${searchTerm}"`
+                : 'No books available'
+              }
+            </p>
+          </div>
+        )
+      )}
+
+      {loading && books.length === 0 && (
+        <div className="text-center py-12">
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-brand"></div>
+          <p className="mt-4 text-gray-500">Searching books...</p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default UserBookList;
