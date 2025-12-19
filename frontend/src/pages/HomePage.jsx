@@ -2,18 +2,17 @@ import Header from "../components/Header.jsx";
 import BookList from "../components/BookList.jsx";
 
 
-const HomePage = () => {
 
-        
+const HomePage = () => {
+  
   return (
     <div className="min-h-screen min-w-screen">
-            <Header />
-                
+      <Header />
+      
       <div className="flex items-center justify-center relative z-10 p-5 text-black dark:text-white bg-white dark:bg-black border-black dark:border-white ">
-                <BookList />
-            </div>
-
-        </div>
+        <BookList />
+      </div>
+    </div>
   );
 };
 

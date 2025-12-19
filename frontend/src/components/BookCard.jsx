@@ -1,16 +1,12 @@
-import { useState, useEffect} from "react";
+import { useState, useEffect } from "react";
 
 const BookCard = ({ book, onClick }) => {
-  // Handle missing images with a fallbackconst imageUrls = [
-  const imageUrls = [
-    book.image_url_l,
-    'https://placehold.co/400x500'
-  ].filter(Boolean);
-
+  const imageUrls = [book.image_url_l, "https://placehold.co/400x500"].filter(
+    Boolean
+  );
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [currentUrl, setCurrentUrl] = useState([imageUrls[0]]);
-  
 
   useEffect(() => {
     setCurrentUrl(imageUrls[0]);
@@ -27,7 +23,7 @@ const BookCard = ({ book, onClick }) => {
         setCurrentUrl(imageUrls[nextIndex]);
       }
     }
-  }
+  };
 
   const handleClick = () => {
     if (onClick) {
@@ -35,8 +31,8 @@ const BookCard = ({ book, onClick }) => {
     }
   };
 
-    return (
-    <div 
+  return (
+    <div
       className="max-w-100 border border-black dark:border-white rounded-lg  mx-5 my-10 hover:scale-105 duration-300 cursor-pointer"
       onClick={handleClick}
     >
@@ -54,19 +50,17 @@ const BookCard = ({ book, onClick }) => {
           {book.book_title}
         </h5>
         <p className="font-normal text-gray-700 dark:text-gray-400 mb-1">
-          {book.book_author || 'Unknown Author'}
+          {book.book_author || "Unknown Author"}
         </p>
         <p className="font-normal text-gray-600 dark:text-gray-500 text-sm">
-          {book.year_of_publication || 'Unknown Year'}
+          {book.year_of_publication || "Unknown Year"}
         </p>
         {book.publisher && (
           <p className="font-normal text-gray-500 dark:text-gray-400 text-xs mt-1 line-clamp-1">
             {book.publisher}
           </p>
         )}
-            </div>
-
-
+      </div>
     </div>
   );
 };

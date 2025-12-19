@@ -5,7 +5,9 @@ projectId: import.meta.env.VITE_STACK_PROJECT_ID,
 publishableClientKey: import.meta.env.VITE_STACK_PUBLISHABLE_CLIENT_KEY,
 tokenStore: 'cookie',
 urls: {
-    oauthCallback: window.location.origin + "/oauth",
+    signIn: '/sign-in',
+    signUp: '/sign-up',
     afterSignOut: '/',
+    afterSignIn: '/dashboard'
 }
 });

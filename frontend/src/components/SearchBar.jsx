@@ -48,7 +48,7 @@ const SearchBar = ({ onSearch, isLoading = false }) => {
             name="search"
             value={searchTerm}
             onChange={handleChange}
-            className="block w-full p-3 ps-9  border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white  text-sm rounded-base focus:ring-white focus:ring-1 focus:border-white shadow-xs placeholder:text-body"
+            className="block w-full p-3 ps-9  border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white  text-sm rounded-lg focus:ring-white focus:ring-1 focus:border-white shadow-xs placeholder:text-body"
             placeholder="Search by title, author, publisher, or ISBN..."
             required
             disabled={isLoading}
@@ -56,7 +56,7 @@ const SearchBar = ({ onSearch, isLoading = false }) => {
           <button
             type="submit"
             disabled={isLoading}
-            className="absolute end-1.5 bottom-1.5 text-black dark:text-white bg-white dark:bg-black border-black dark:border-white  hover:bg-gray-200 box-border border  shadow-xs font-medium leading-5 rounded text-xs px-3 py-1.5 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+            className="absolute end-1.5 bottom-1.5 text-black dark:text-white bg-white dark:bg-black border-black dark:border-white  hover:bg-gray-800 box-border border  shadow-xs font-medium leading-5 rounded text-xs px-3 py-1.5 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? 'Searching...' : 'Search'}
                     </button>

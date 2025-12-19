@@ -10,14 +10,17 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@stackframe/react": "^2.8.56",
     "@tailwindcss/vite": "^4.1.16",
     "flowbite": "^3.1.2",
     "flowbite-react": "^0.12.10",
     "lucide-react": "^0.552.0",
+    "next-themes": "^0.4.6",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-icons": "^5.5.0",
     "react-router": "^7.9.5",
+    "react-router-dom": "^7.10.1",
     "tailwindcss": "^4.1.16"
   },
   "devDependencies": {

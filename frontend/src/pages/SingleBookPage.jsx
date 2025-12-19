@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
+import SingleBookComponent from "../components/SingleBookComponent";
+import { useBookStatus } from "../hooks/useBookStatus";
 
 const SingleBookPage = () => {
   const [book, setBook] = useState(null);
@@ -9,46 +11,105 @@ const SingleBookPage = () => {
   const { isbn } = useParams();
   const navigate = useNavigate();
 
+  const {
+    hasBook,
+    isCheckingBookStatus,
+    isAddingBook,
+    isRemovingBook,
+    setIsAddingBook,
+    setIsRemovingBook,
+    setHasBook,
+  } = useBookStatus(isbn);
 
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [currentImageUrl, setCurrentImageUrl] = useState("");
-  const [imageUrls, setImageUrls] = useState([]);
+  const handleAddBook = async () => {
+    try {
+      setIsAddingBook(true);
+      const token = localStorage.getItem("token");
 
-  
-  useEffect(() => {
-    if (book) {
-      const urls = [
-        book.image_url_l,
-        "https://placehold.co/400x500",
-      ].filter(Boolean);
-      
-      setImageUrls(urls);
-      setCurrentImageIndex(0);
-      setCurrentImageUrl(urls[0] || "https://placehold.co/400x500");
-    }
-  }, [book]);
+      // Fetch using post method
+      const response = await fetch(
+        `http://localhost:5000/api/user/books/${encodeURIComponent(isbn)}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
 
-  const handleImageLoad = (e) => {
-    const img = e.target;
-    
-    if (img.naturalWidth === 1 && img.naturalHeight === 1) {
-      const nextIndex = currentImageIndex + 1;
-      if (nextIndex < imageUrls.length) {
-        setCurrentImageIndex(nextIndex);
-        setCurrentImageUrl(imageUrls[nextIndex]);
+      if (response.status === 401) {
+        alert("Please log in to add books to your collection");
+        navigate("/sign-in");
+        return;
       }
+      
+      if (response.status === 409) {
+        setHasBook(true);
+        return;
+      }
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Failed to add book");
+      }
+
+      const data = await response.json();
+      setHasBook(true);
+
+      // alert("Book added to your collection!");
+    } catch (error) {
+      console.error("Error adding book:", error);
+      alert(`Error: ${error.message}`);
+    } finally {
+      setIsAddingBook(false);
     }
   };
 
-  const handleImageError = (e) => {
-    // Fallback for network errors or completely broken URLs
-    const nextIndex = currentImageIndex + 1;
-    if (nextIndex < imageUrls.length) {
-      setCurrentImageIndex(nextIndex);
-      setCurrentImageUrl(imageUrls[nextIndex]);
-    } else {
-      // If no more URLs, set to final fallback
-      setCurrentImageUrl("https://placehold.co/400x500");
+  const handleRemoveBook = async () => {
+    if (
+      !window.confirm(
+        "Are you sure you want to remove this book from your collection?"
+      )
+    ) {
+      return;
+    }
+
+    try {
+      setIsRemovingBook(true);
+      const token = localStorage.getItem("token");
+
+      // fetch using DELETE method
+      const response = await fetch(
+        `http://localhost:5000/api/user/books/${encodeURIComponent(isbn)}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (response.status === 401) {
+        alert("Please log in to manage your collection");
+        navigate("/sign-in");
+        return;
+      }
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Failed to remove book");
+      }
+
+      setHasBook(false);
+
+      // alert("Book removed from your collection!");
+    } catch (error) {
+      console.error("Error removing book: ", error);
+      alert(`Error: ${error.message}`);
+    } finally {
+      setIsRemovingBook(false);
     }
   };
 
@@ -96,53 +157,26 @@ const SingleBookPage = () => {
     <div className="min-h-screen bg-white dark:bg-black">
       <Header />
 
-      <div className="container mx-auto px-4 py-8">
-        <button
-          onClick={() => navigate(-1)}
-          className="mb-4 px-4 py-2 rounded-lg border text-black border-black dark:text-white dark:border-white hover:bg-gray-200 dark:hover:bg-gray-600"
-        >
-          ← Back
-        </button>
+      <div className="container mx-auto sm:w-lg ">
+        <div className="py-10">
+          <button
+            onClick={() => navigate(-1)}
+            className=" px-4 py-2 rounded-lg border text-black border-black dark:text-white dark:border-white hover:bg-gray-200 dark:hover:bg-gray-600"
+          >
+            ← Back
+          </button>
+        </div>
 
-        <div className="flex flex-col  border rounded-lg shadow-lg w-1/2 mx-auto">
-          <div className="flex flex-col items-center">
-            <div className="px-10 pt-10">
-              <img
-                
-
-                src={currentImageUrl}
-                alt={`Cover of ${book.book_title}`}
-                className="w-full rounded-lg shadow-md"
-                onLoad={handleImageLoad}
-                onError={handleImageError}
-              />
-            </div>
-
-            <div className=" text-black dark:text-white p-10">
-              <h1 className="text-3xl font-bold mb-4">{book.book_title}</h1>
-
-              <div className="space-y-3">
-                <p className="text-xl ">
-                  <strong>Author:</strong> {book.book_author || "Unknown"}
-                </p>
-
-                <p className="text-lg ">
-                  <strong>Publication Year:</strong>{" "}
-                  {book.year_of_publication || "Unknown"}
-                </p>
-
-                {book.publisher && (
-                  <p className="text-lg">
-                    <strong>Publisher:</strong> {book.publisher}
-                  </p>
-                )}
-
-                <p className="text-lg">
-                  <strong>ISBN:</strong> {book.isbn}
-                </p>
-              </div>
-            </div>
-          </div>
+        <div className="">
+          <SingleBookComponent
+            book={book}
+            onAddBook={handleAddBook}
+            onRemoveBook={handleRemoveBook}
+            hasBook={hasBook}
+            isCheckingBookStatus={isCheckingBookStatus}
+            isAddingBook={isAddingBook}
+            isRemovingBook={isRemovingBook}
+          />
         </div>
       </div>
     </div>

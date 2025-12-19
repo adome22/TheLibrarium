@@ -1,48 +1,45 @@
-import { Link} from "react-router";
+import { Link } from "react-router";
 
-import { useState, useEffect } from "react"
-import ColorModeSwitcher from "./colorModeSwitcher";
+import { useAuth } from "../hooks/useAuth";
+
+import UserDropdown from "./UserDropdown";
 
 const Header = () => {
-    const [isLoggedIn, setLoggedIn] = useState(false);
-    return (
-        <header className="border-b text-black dark:text-white bg-white dark:bg-black border-black dark:border-white ">
-            <div className="p-4">
-                <div className="flex items-center justify-between">
-                    <Link to="/">
-                        <div className="text-3xl font-bold">The Librarium</div>
-                    </Link>
+  const { user, isLoggedIn } = useAuth();
+ 
 
-                    <ColorModeSwitcher />
-                        
-                    <div className="flex items-center gap-2">
-                        {!isLoggedIn &&
-                            <div className="flex gap-2">
-                                <Link to="/sign-in">
-                                    <div className="text-2xl">
-                                        Sign In
-                                    </div>
-                                </Link>
-                                <Link to="/sign-up">
-                                    <div className="text-2xl">
-                                        Sign Up
-                                    </div>
-                                </Link>
-                            </div>
-                        }
+  const loggedIn = isLoggedIn() && user;
 
-                        {!isLoggedIn && 
-                            <Link to="/dashboard">
-                                DASHBOARD
-                            </Link>
-                        }   
-                    </div>
+
+
+  return (
+    <header className="border-b text-black dark:text-white bg-white dark:bg-black border-black dark:border-white ">
+      <div className="p-4">
+        <div className="flex items-center justify-between">
+          <Link to="/">
+            <div className="text-3xl font-bold">The Librarium</div>
+          </Link>
+
+          <div className="flex items-center gap-2">
+            <div className="flex gap-2">
+              {loggedIn ? (
+                <UserDropdown />
+              ) : (
+                <div className="flex gap-2">
+                  <Link to="/sign-in">
+                    <div className="text-2xl">Sign In</div>
+                  </Link>
+                  <Link to="/sign-up">
+                    <div className="text-2xl">Sign Up</div>
+                  </Link>
                 </div>
+              )}
             </div>
-        </header>
-    )
-
-        
-}
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};
 
 export default Header;

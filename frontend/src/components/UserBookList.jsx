@@ -2,6 +2,8 @@ import BookCard from "./BookCard";
 import SearchBar from "./SearchBar";
 import { PaginationComp } from "./PaginationComp";
 import { useState, useEffect} from "react";
+import { useAuth } from '../hooks/useAuth';
+import { useNavigate } from "react-router";
 
 const UserBookList = () => {
   const [books, setBooks] = useState([]);
@@ -11,13 +13,22 @@ const UserBookList = () => {
   const [pagination, setPagination] = useState(null);
   const [currentPage, setCurrentPage] = useState(1); // Add current page state
 
+  const { token, user, isLoggedIn } = useAuth();
+  const navigate = useNavigate();
+
   const fetchBooks = async (searchQuery = '', page = 1) => {
+    if (!isLoggedIn() || !token) {
+      setError('Please login to view your books');
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
     setError(null);
     setCurrentPage(page); // Update current page when fetching
     
     try {
-      const baseUrl = 'http://localhost:5000/api/books';
+      const baseUrl = 'http://localhost:5000/api/user/books';
       const params = new URLSearchParams({
         page: page.toString(),
         limit: '9'
@@ -29,17 +40,20 @@ const UserBookList = () => {
 
       const url = `${baseUrl}?${params.toString()}`;
       
-      console.log('Fetching from:', url);
-
-      const response = await fetch(url);
+      const response = await fetch(url, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      })
       
       if (!response.ok) {
+        if (response.status === 401) {
+          setError('Session expired. Please login again.');
+        }
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       
       const book = await response.json();
-      
-      console.log('API Response:', book);
       
       setBooks(book.data || []);
       setPagination(book.pagination || null);
@@ -65,7 +79,7 @@ const UserBookList = () => {
   };
 
   const handleBookClick = (book) => {
-    console.log('Book clicked:', book);
+    navigate(`/book/${encodeURIComponent(book.book_isbn)}`);
   };
 
   useEffect(() => {
@@ -73,7 +87,7 @@ const UserBookList = () => {
   }, []);
 
   return (
-    <div className="container mx-auto px-4 py-8 w-4/5">
+    <div className="mx-auto px-4 py-8 w-4/5">
       <div className="mx-5 flex items-center justify-between mb-8">
         <SearchBar onSearch={handleSearch} isLoading={loading} />
         {pagination && pagination.total_pages > 1 && (
