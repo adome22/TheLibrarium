@@ -1,7 +1,5 @@
 import { Avatar } from "flowbite-react";
 import Header from "../components/Header";
-import { TabItem, Tabs } from "flowbite-react";
-import { HiAdjustments, HiUserCircle } from "react-icons/hi";
 import UserBookList from "../components/UserBookList";
 import SettingsComponent from "../components/SettingsComponent";
 import { useAuth } from "../hooks/useAuth";

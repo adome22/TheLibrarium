@@ -1,6 +1,6 @@
 
 import { Suspense } from "react";
-import { Route, Routes} from "react-router-dom";
+import { Route, Routes, Navigate} from "react-router-dom";
 import Providers from "./components/providers";
 
 import HomePage from "./pages/HomePage";
@@ -10,8 +10,11 @@ import AccountPage from "./pages/AccountPage";
 import SingleBookPage from "./pages/SingleBookPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+import { useNavigate } from "react-router-dom";
+
 
 export default function App() {
+  
   return (
     <Providers>
       <Suspense fallback={<div>Loading...</div>}>
@@ -28,6 +31,7 @@ export default function App() {
               }
             />
             <Route path="/book/:isbn" element={<SingleBookPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
       </Suspense>
     </Providers>
