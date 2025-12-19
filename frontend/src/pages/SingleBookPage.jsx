@@ -83,7 +83,7 @@ const SingleBookPage = () => {
 
       // fetch using DELETE method
       const response = await fetch(
-        `http://localhost:5000/api/user/books/${encodeURIComponent(isbn)}`,
+        `${API_URL}/api/user/books/${encodeURIComponent(isbn)}`,
         {
           method: "DELETE",
           headers: {
@@ -120,7 +120,7 @@ const SingleBookPage = () => {
       try {
         setLoading(true);
         const response = await fetch(
-          `http://localhost:5000/api/books/${encodeURIComponent(isbn)}`
+          `${API_URL}/api/books/${encodeURIComponent(isbn)}`
         );
 
         const responseText = await response.text();
