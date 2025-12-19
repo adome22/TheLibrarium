@@ -1,22 +1,19 @@
-'use client'
-import { ThemeProvider } from 'next-themes'
-import { StackTheme } from '@stackframe/react'
+"use client";
+import { NextUIProvider } from "@nextui-org/react";
+import { ThemeProvider } from "next-themes";
 
-const theme = {
-    light: {
-        background: 'white',
-    },
-    dark: {
-        background: 'black',
-    }
-}
 
 export default function Providers({ children }) {
-    return (
-        <ThemeProvider defaultTheme="system" attribute="class">
-            <StackTheme theme={theme}>
-                {children}
-            </StackTheme>
-        </ThemeProvider>
-    )
+  return (
+    <NextUIProvider>
+      <ThemeProvider
+        defaultTheme="system"
+        attribute="class"
+        enableSystem={true}
+        disableTransitionOnChange={false}
+      >
+        {children}
+      </ThemeProvider>
+    </NextUIProvider>
+  );
 }

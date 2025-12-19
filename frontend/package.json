@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@nextui-org/react": "^2.6.11",
     "@stackframe/react": "^2.8.56",
     "@tailwindcss/vite": "^4.1.16",
     "flowbite": "^3.1.2",

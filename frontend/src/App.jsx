@@ -1,14 +1,13 @@
-import { StackProvider} from "@stackframe/react";
+
 import { Suspense } from "react";
 import { Route, Routes} from "react-router-dom";
-import { stackClientApp } from "./stack";
+import Providers from "./components/providers";
 
 import HomePage from "./pages/HomePage";
 import SignInPage from "./pages/SignInPage";
 import RegisterPage from "./pages/RegisterPage";
 import AccountPage from "./pages/AccountPage";
 import SingleBookPage from "./pages/SingleBookPage";
-import Providers from "./components/providers";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 
@@ -16,7 +15,6 @@ export default function App() {
   return (
     <Providers>
       <Suspense fallback={<div>Loading...</div>}>
-        <StackProvider app={stackClientApp}>
           <Routes>
             <Route path="/sign-in" element={<SignInPage />} />
             <Route path="/sign-up" element={<RegisterPage />} />
@@ -31,7 +29,6 @@ export default function App() {
             />
             <Route path="/book/:isbn" element={<SingleBookPage />} />
           </Routes>
-        </StackProvider>
       </Suspense>
     </Providers>
   );
