@@ -6,13 +6,15 @@ export const useBookStatus = (isbn) => {
   const [isAddingBook, setIsAddingBook] = useState(false);
   const [isRemovingBook, setIsRemovingBook] = useState(false);
 
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
   const checkBookStatus = useCallback(async () => {
     try {
         setIsCheckingBookStatus(true);
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-            `http://localhost:5000/api/user/books/${encodeURIComponent(isbn)}`,
+            `${API_URL}/api/user/books/${encodeURIComponent(isbn)}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`,

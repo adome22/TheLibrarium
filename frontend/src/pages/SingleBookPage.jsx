@@ -21,6 +21,8 @@ const SingleBookPage = () => {
     setHasBook,
   } = useBookStatus(isbn);
 
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
   const handleAddBook = async () => {
     try {
       setIsAddingBook(true);
@@ -28,7 +30,7 @@ const SingleBookPage = () => {
 
       // Fetch using post method
       const response = await fetch(
-        `http://localhost:5000/api/user/books/${encodeURIComponent(isbn)}`,
+        `${API_URL}/api/user/books/${encodeURIComponent(isbn)}`,
         {
           method: "POST",
           headers: {

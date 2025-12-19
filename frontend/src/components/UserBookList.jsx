@@ -16,6 +16,8 @@ const UserBookList = () => {
   const { token, user, isLoggedIn } = useAuth();
   const navigate = useNavigate();
 
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
   const fetchBooks = async (searchQuery = '', page = 1) => {
     if (!isLoggedIn() || !token) {
       setError('Please login to view your books');
@@ -28,7 +30,7 @@ const UserBookList = () => {
     setCurrentPage(page); // Update current page when fetching
     
     try {
-      const baseUrl = 'http://localhost:5000/api/user/books';
+      const baseUrl = `${API_URL}/api/user/books`;
       const params = new URLSearchParams({
         page: page.toString(),
         limit: '9'

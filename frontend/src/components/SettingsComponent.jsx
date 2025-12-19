@@ -9,6 +9,8 @@ const SettingsComponent = () => {
   const [loading, setLoading] = useState({ username: false, password: false });
   const [message, setMessage] = useState({ type: "", text: "" });
 
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
   const handleUsernameChange = async (e) => {
     e.preventDefault();
     if (!username.trim()) {
@@ -21,7 +23,7 @@ const SettingsComponent = () => {
 
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:5000/api/user/username", {
+      const response = await fetch(`${API_URL}/api/user/username`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -73,7 +75,7 @@ const SettingsComponent = () => {
     setMessage({ type: "", text: "" });
 
     try {
-      const response = await fetch("http://localhost:5000/api/user/password", {
+      const response = await fetch(`${API_URL}/api/user/password`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

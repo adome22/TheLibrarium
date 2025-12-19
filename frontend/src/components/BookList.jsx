@@ -12,6 +12,8 @@ const BookList = () => {
   const [pagination, setPagination] = useState(null);
   const [currentPage, setCurrentPage] = useState(1); 
 
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
   const navigate = useNavigate();
 
   const fetchBooks = async (searchQuery = '', page = 1) => {
@@ -20,7 +22,7 @@ const BookList = () => {
     setCurrentPage(page); // Update current page when fetching
     
     try {
-      const baseUrl = 'http://localhost:5000/api/books';
+      const baseUrl = `${API_URL}/api/books`;
       const params = new URLSearchParams({
         page: page.toString(),
         limit: '10'

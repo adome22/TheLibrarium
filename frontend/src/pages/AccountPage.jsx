@@ -13,6 +13,8 @@ const AccountPage = () => {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("collection");
 
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
   useEffect(() => {
     const fetchUserDetails = async () => {
       if (!isLoggedIn()) {
@@ -21,7 +23,7 @@ const AccountPage = () => {
       }
 
       try {
-        const response = await fetch("http://localhost:5000/api/auth/profile", {
+        const response = await fetch(`${API_URL}/api/auth/profile`, {
           headers: {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
