@@ -4,8 +4,11 @@ import UserBookList from "../components/UserBookList";
 import SettingsComponent from "../components/SettingsComponent";
 import { useAuth } from "../hooks/useAuth";
 import { useState, useEffect } from "react";
+import Footer from "../components/Footer";
+import { useTranslation } from "react-i18next";
 
 const AccountPage = () => {
+  const { t } = useTranslation();
   const { token, user, isLoggedIn } = useAuth();
   const [userDetails, setUserDetails] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -40,7 +43,6 @@ const AccountPage = () => {
         setTimeout(() => {
           setLoading(false);
         }, 1000);
-        
       }
     };
 
@@ -53,15 +55,13 @@ const AccountPage = () => {
         <Header />
         <div className="flex items-center justify-center min-h-screen">
           <div className="text-center p-8">
-            <h2 className="text-2xl font-bold mb-4">Please Login</h2>
-            <p className="text-gray-600 mb-6">
-              You need to be logged in to view your account.
-            </p>
+            <h2 className="text-2xl font-bold mb-4">{t('account_pleaseLogin')}</h2>
+            <p className="text-gray-600 mb-6">{t('account_needToBeLoggedIn')}</p>
             <a
               href="/sign-in"
               className="px-6 py-2 border bg-white text-black border-black dark:bg-black dark:text-white dark:border-white rounded-lg"
             >
-              Log in
+              {t('account_logIn')}
             </a>
           </div>
         </div>
@@ -76,15 +76,15 @@ const AccountPage = () => {
         <div className="flex items-center justify-center min-h-screen">
           <div className="text-center">
             <div className="inline-block animate-spin rounded-full h-12 w-12 border text-blue-600"></div>
-            <p className="mt-4 text-gray-600">Loading profile...</p>
-            
+            <p className="mt-4 text-gray-600">{t('account_loadingProfile')}</p>
           </div>
         </div>
+        <Footer />
       </div>
     );
   }
 
-  const displayName = userDetails?.username || user?.username || "User";
+  const displayName = userDetails?.username || user?.username || t('account_userFallback');
   const joiningDate = userDetails?.created_at
     ? new Date(userDetails.created_at).toLocaleDateString()
     : "N/A";
@@ -102,7 +102,7 @@ const AccountPage = () => {
                 {displayName}
               </div>
               <div className="text-md text-gray-500 dark:text-gray-400">
-                Joined in {joiningDate}
+                {t('account_joined', { date: joiningDate })}
               </div>
             </div>
           </div>
@@ -139,7 +139,7 @@ const AccountPage = () => {
                       d="M12 6.03v13m0-13c-2.819-.831-4.715-1.076-8.029-1.023A.99.99 0 0 0 3 6v11c0 .563.466 1.014 1.03 1.007 3.122-.043 5.018.212 7.97 1.023m0-13c2.819-.831 4.715-1.076 8.029-1.023A.99.99 0 0 1 21 6v11c0 .563-.466 1.014-1.03 1.007-3.122-.043-5.018.212-7.97 1.023"
                     />
                   </svg>
-                  Book Collection
+                  {t('account_bookCollection')}
                 </button>
               </li>
 
@@ -180,7 +180,7 @@ const AccountPage = () => {
                       d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
                     />
                   </svg>
-                  Settings
+                  {t('account_settings')}
                 </button>
               </li>
             </ul>
@@ -191,7 +191,7 @@ const AccountPage = () => {
               <>
                 <div className="flex flex-col justify-center items-center my-10">
                   <h1 className="text-black dark:text-white font-bold text-4xl">
-                    Your collection of books
+                    {t('account_yourCollection')}
                   </h1>
                 </div>
                 <UserBookList />
@@ -202,6 +202,7 @@ const AccountPage = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useTranslation } from "react-i18next";   // <-- add
 
 const SearchBar = ({ onSearch, isLoading = false }) => {
+  const { t } = useTranslation();                  // <-- add
   const [searchTerm, setSearchTerm] = useState('');
 
   const handleSubmit = (e) => {
@@ -14,14 +16,14 @@ const SearchBar = ({ onSearch, isLoading = false }) => {
     setSearchTerm(e.target.value);
   };
 
-    return (
+  return (
     <div className="w-100">
       <form onSubmit={handleSubmit}>
         <label
           htmlFor="search"
-          className="mb-2 text-sm font-medium text-black dark:text-white bg-white dark:bg-black border-black dark:border-white  sr-only"
+          className="mb-2 text-sm font-medium text-black dark:text-white bg-white dark:bg-black border-black dark:border-white sr-only"
         >
-          Search
+          {t('searchBar_label')}
         </label>
         <div className="relative">
           <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
@@ -40,7 +42,7 @@ const SearchBar = ({ onSearch, isLoading = false }) => {
                 strokeWidth="2"
                 d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
               />
-                        </svg>
+            </svg>
           </div>
           <input
             type="search"
@@ -48,20 +50,20 @@ const SearchBar = ({ onSearch, isLoading = false }) => {
             name="search"
             value={searchTerm}
             onChange={handleChange}
-            className="block w-full p-3 ps-9  border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white  text-sm rounded-lg focus:ring-white focus:ring-1 focus:border-white shadow-xs placeholder:text-body"
-            placeholder="Search by title, author, publisher, or ISBN..."
+            className="block w-full p-3 ps-9 border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white text-sm rounded-lg focus:ring-white focus:ring-1 focus:border-white shadow-xs placeholder:text-body"
+            placeholder={t('searchBar_placeholder')}
             required
             disabled={isLoading}
           />
           <button
             type="submit"
             disabled={isLoading}
-            className="absolute end-1.5 bottom-1.5 text-black dark:text-white bg-white dark:bg-black border-black dark:border-white  hover:bg-gray-800 box-border border  shadow-xs font-medium leading-5 rounded text-xs px-3 py-1.5 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+            className="absolute end-1.5 bottom-1.5 text-black dark:text-white bg-white dark:bg-black border-black dark:border-white hover:bg-gray-800 box-border border shadow-xs font-medium leading-5 rounded text-xs px-3 py-1.5 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isLoading ? 'Searching...' : 'Search'}
-                    </button>
-                </div>
-        </form>
+            {isLoading ? t('searchBar_searchingButton') : t('searchBar_searchButton')}
+          </button>
+        </div>
+      </form>
     </div>
   );
 };

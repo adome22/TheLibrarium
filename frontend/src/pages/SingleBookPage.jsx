@@ -3,8 +3,11 @@ import { useParams, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import SingleBookComponent from "../components/SingleBookComponent";
 import { useBookStatus } from "../hooks/useBookStatus";
+import Footer from "../components/Footer";
+import { useTranslation } from "react-i18next";
 
 const SingleBookPage = () => {
+  const { t } = useTranslation();
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -28,7 +31,6 @@ const SingleBookPage = () => {
       setIsAddingBook(true);
       const token = localStorage.getItem("token");
 
-      // Fetch using post method
       const response = await fetch(
         `${API_URL}/api/user/books/${encodeURIComponent(isbn)}`,
         {
@@ -41,7 +43,7 @@ const SingleBookPage = () => {
       );
 
       if (response.status === 401) {
-        alert("Please log in to add books to your collection");
+        alert(t('singleBook_addLoginPrompt'));
         navigate("/sign-in");
         return;
       }
@@ -59,21 +61,17 @@ const SingleBookPage = () => {
       const data = await response.json();
       setHasBook(true);
 
-      // alert("Book added to your collection!");
+      alert(t('singleBook_addSuccess'));
     } catch (error) {
       console.error("Error adding book:", error);
-      alert(`Error: ${error.message}`);
+      alert(`${t('errorLabel')} ${error.message}`);
     } finally {
       setIsAddingBook(false);
     }
   };
 
   const handleRemoveBook = async () => {
-    if (
-      !window.confirm(
-        "Are you sure you want to remove this book from your collection?"
-      )
-    ) {
+    if (!window.confirm(t('singleBook_confirmRemove'))) {
       return;
     }
 
@@ -81,7 +79,6 @@ const SingleBookPage = () => {
       setIsRemovingBook(true);
       const token = localStorage.getItem("token");
 
-      // fetch using DELETE method
       const response = await fetch(
         `${API_URL}/api/user/books/${encodeURIComponent(isbn)}`,
         {
@@ -94,7 +91,7 @@ const SingleBookPage = () => {
       );
 
       if (response.status === 401) {
-        alert("Please log in to manage your collection");
+        alert(t('singleBook_manageLoginPrompt'));
         navigate("/sign-in");
         return;
       }
@@ -106,10 +103,10 @@ const SingleBookPage = () => {
 
       setHasBook(false);
 
-      // alert("Book removed from your collection!");
+      alert(t('singleBook_removeSuccess'));
     } catch (error) {
       console.error("Error removing book: ", error);
-      alert(`Error: ${error.message}`);
+      alert(`${t('errorLabel')} ${error.message}`);
     } finally {
       setIsRemovingBook(false);
     }
@@ -150,10 +147,10 @@ const SingleBookPage = () => {
     fetchBook();
   }, [isbn]);
 
-  if (loading) return <div className="text-center p-8">Loading...</div>;
+  if (loading) return <div className="text-center p-8">{t('singleBook_loading')}</div>;
   if (error)
-    return <div className="text-center p-8 text-red-500">Error: {error}</div>;
-  if (!book) return <div className="text-center p-8">Book not found</div>;
+    return <div className="text-center p-8 text-red-500">{t('errorLabel')} {error}</div>;
+  if (!book) return <div className="text-center p-8">{t('singleBook_notFound')}</div>;
 
   return (
     <div className="min-h-screen bg-white dark:bg-black">
@@ -165,11 +162,11 @@ const SingleBookPage = () => {
             onClick={() => navigate(-1)}
             className=" px-4 py-2 rounded-lg border text-black border-black dark:text-white dark:border-white hover:bg-gray-200 dark:hover:bg-gray-600"
           >
-            ← Back
+            {t('singleBook_backButton')}
           </button>
         </div>
 
-        <div className="">
+        <div className="mb-10">
           <SingleBookComponent
             book={book}
             onAddBook={handleAddBook}
@@ -181,6 +178,7 @@ const SingleBookPage = () => {
           />
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

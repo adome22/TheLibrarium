@@ -9,8 +9,8 @@ import RegisterPage from "./pages/RegisterPage";
 import AccountPage from "./pages/AccountPage";
 import SingleBookPage from "./pages/SingleBookPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 
-import { useNavigate } from "react-router-dom";
 
 
 export default function App() {
@@ -32,6 +32,7 @@ export default function App() {
             />
             <Route path="/book/:isbn" element={<SingleBookPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           </Routes>
       </Suspense>
     </Providers>

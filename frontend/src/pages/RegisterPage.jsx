@@ -1,3 +1,4 @@
+import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
 import SignUpComponent from "../components/SignUpComponent.jsx";
 
@@ -9,6 +10,7 @@ const SignUpPage = () => {
       <div className="flex flex-col h-screen justify-center items-center">
         <SignUpComponent />
       </div>
+      <Footer />
     </div>
   );
 }

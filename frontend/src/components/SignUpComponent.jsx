@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-
 import { useAuth } from '../hooks/useAuth';
+import { useTranslation } from "react-i18next";
 
 const SignUpComponent = () => {
+  const { t } = useTranslation(); 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -21,19 +22,17 @@ const SignUpComponent = () => {
     setError("");
     setSuccess("");
 
-    // Password validation
     if (password !== confirmPassword) {
-      setError("Passwords do not match");
+      setError(t('signUp_errorPasswordsDoNotMatch'));
       return;
     }
 
     if (password.length < 6) {
-      setError("Password must be at least 6 characters");
+      setError(t('signUp_errorPasswordMinLength'));
     }
 
-    // username validation
     if (username.length < 3) {
-      setError("Username must be at least 3 characters");
+      setError(t('signUp_errorUsernameMinLength'));
     }
 
     setLoading(true);
@@ -53,9 +52,7 @@ const SignUpComponent = () => {
         throw new Error(data.error || "Registration failed");
       }
 
-      setSuccess(
-        "Account created successfully! You will be redirected to login..."
-      );
+      setSuccess(t('signUp_successAccountCreated'));
 
       if (data.token) {
         localStorage.setItem("token", data.token);
@@ -79,13 +76,14 @@ const SignUpComponent = () => {
       setLoading(false);
     }
   };
+
   return (
     <div className="max-w-md mx-auto mt-8 p-6 border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold mb-6">Create Account</h2>
+      <h2 className="text-2xl font-bold mb-6">{t('signUp_title')}</h2>
 
       {error && (
         <div className="mb-4 p-3 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-200 rounded">
-          {error}
+          {t('errorLabel')} {error}
         </div>
       )}
 
@@ -97,46 +95,46 @@ const SignUpComponent = () => {
 
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
-          <label className="block mb-2">Username</label>
+          <label className="block mb-2">{t('signUp_usernameLabel')}</label>
           <input
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             className="w-full p-2 border rounded text-black dark:text-white bg-white dark:bg-black border-black dark:border-white"
-            placeholder="Choose a username"
+            placeholder={t('signUp_usernamePlaceholder')}
             required
             minLength="3"
             maxLength="20"
           />
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            Must be 3-20 characters
+            {t('signUp_usernameHelper')}
           </p>
         </div>
 
         <div className="mb-4">
-          <label className="block mb-2">Password</label>
+          <label className="block mb-2">{t('signUp_passwordLabel')}</label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="w-full p-2 border rounded text-black dark:text-white bg-white dark:bg-black border-black dark:border-white"
-            placeholder="Choose a password"
+            placeholder={t('signUp_passwordPlaceholder')}
             required
             minLength="6"
           />
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            Must be at least 6 characters
+            {t('signUp_passwordHelper')}
           </p>
         </div>
 
         <div className="mb-6">
-          <label className="block mb-2">Confirm Password</label>
+          <label className="block mb-2">{t('signUp_confirmPasswordLabel')}</label>
           <input
             type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             className="w-full p-2 border rounded text-black dark:text-white bg-white dark:bg-black border-black dark:border-white"
-            placeholder="Confirm your password"
+            placeholder={t('signUp_confirmPasswordPlaceholder')}
             required
             minLength="6"
           />
@@ -147,23 +145,23 @@ const SignUpComponent = () => {
           disabled={loading}
           className="w-full p-3 border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white hover:dark:bg-gray-900 hover:bg-gray-100 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
         >
-          {loading ? "Creating Account..." : "Sign Up"}
+          {loading ? t('signUp_creatingAccountButton') : t('signUp_signUpButton')}
         </button>
       </form>
 
       <div className="mt-6 pt-6 border-t border-gray-300 dark:border-gray-700">
         <p className="text-center text-sm text-gray-600 dark:text-gray-400">
-          By signing up, you agree to our Terms of Service and Privacy Policy
+          {t('signUp_agreementText')}
         </p>
       </div>
 
       <p className="mt-4 text-center">
-        Already have an account?{" "}
+        {t('signUp_alreadyHaveAccount')}{" "}
         <Link
           to="/sign-in"
           className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
         >
-          Login here
+          {t('signUp_loginHere')}
         </Link>
       </p>
     </div>

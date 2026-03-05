@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from "react-i18next";   // <-- add
 
 const SignInComponent = () => {
+  const { t } = useTranslation();                  // <-- add
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -28,7 +30,6 @@ const SignInComponent = () => {
         throw new Error(data.error || 'Login failed');
       }
 
-      // Store token and user data
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
@@ -41,12 +42,16 @@ const SignInComponent = () => {
   };
 
   return (
-     <div className="max-w-md mx-auto mt-8 p-6 border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold mb-6">Login</h2>
-      {error && <div className="mb-4 p-3 bg-red-100 text-red-700 rounded">{error}</div>}
+    <div className="max-w-md mx-auto mt-8 p-6 border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white rounded-lg shadow-md">
+      <h2 className="text-2xl font-bold mb-6">{t('signIn_title')}</h2>
+      {error && (
+        <div className="mb-4 p-3 bg-red-100 text-red-700 rounded">
+          {t('errorLabel')} {error}
+        </div>
+      )}
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
-          <label className="block mb-2">Username</label>
+          <label className="block mb-2">{t('signIn_usernameLabel')}</label>
           <input
             type="text"
             value={username}
@@ -56,7 +61,7 @@ const SignInComponent = () => {
           />
         </div>
         <div className="mb-6">
-          <label className="block mb-2">Password</label>
+          <label className="block mb-2">{t('signIn_passwordLabel')}</label>
           <input
             type="password"
             value={password}
@@ -70,16 +75,16 @@ const SignInComponent = () => {
           disabled={loading}
           className="w-full p-3 border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white hover:dark:bg-gray-900 disabled:bg-gray-400"
         >
-          {loading ? 'Logging in...' : 'Login'}
+          {loading ? t('signIn_loggingInButton') : t('signIn_loginButton')}
         </button>
       </form>
       <p className="mt-4 text-center">
-        Don't have an account?{' '}
+        {t('signIn_noAccount')}{' '}
         <button 
           onClick={() => navigate('/sign-up')}
           className="text-blue-600 hover:underline"
         >
-          Register here
+          {t('signIn_registerHere')}
         </button>
       </p>
     </div>

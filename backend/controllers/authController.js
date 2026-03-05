@@ -11,6 +11,10 @@ export const register = async (req, res) => {
             return res.status(400).json({ error: "Username and password required"});
         }
 
+        if (password.length < 8) {
+            return res.status(400).json({ error: "Password must be at least 8 characters long" });
+        }
+
         // Check if the user exists
         const userExists = await pool.query(
             "SELECT id FROM users WHERE username = $1",
@@ -18,12 +22,12 @@ export const register = async (req, res) => {
         );
 
         // Error handling username
-        if (userExists.row.length > 0) {
+        if (userExists.rows.length > 0) {
             return res.status(409).json({ error: "Username exists" });
         }
 
         // Hash password
-        const hashedPassword = await bcrypt.hash(password, 8);
+        const hashedPassword = await bcrypt.hash(password, 12);
 
         // Create new user
         const newUser = await pool.query(
@@ -37,7 +41,7 @@ export const register = async (req, res) => {
         const token = jwt.sign(
             { userId: newUser.rows[0].id, username: newUser.rows[0].username },
             process.env.JWT_SECRET,
-            { expiresIn: "24h"}
+            { expiresIn: "1h"}
         );
 
         // Success message
@@ -83,7 +87,7 @@ export const login = async (req, res) => {
                 username: user.username,
             },
             process.env.JWT_SECRET,
-            { expiresIn: "24h"}
+            { expiresIn: "1h"}
         )
 
         // Remove password hash from the response

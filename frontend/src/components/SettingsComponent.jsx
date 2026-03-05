@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
+import { useTranslation } from "react-i18next";   // <-- add
 
 const SettingsComponent = () => {
+  const { t } = useTranslation();                  // <-- add
   const { user, setUser } = useAuth();
   const [username, setUsername] = useState(user?.username || "");
   const [password, setPassword] = useState("");
@@ -14,7 +16,7 @@ const SettingsComponent = () => {
   const handleUsernameChange = async (e) => {
     e.preventDefault();
     if (!username.trim()) {
-      setMessage({ type: "error", text: "Username cannot be empty" });
+      setMessage({ type: "error", text: t('settings_errorUsernameEmpty') });
       return;
     }
 
@@ -35,16 +37,16 @@ const SettingsComponent = () => {
       const data = await response.json();
 
       if (response.ok) {
-        setMessage({ type: "success", text: "Username updated successfullly" });
+        setMessage({ type: "success", text: t('settings_successUsername') });
         setUser({ ...user, username });
       } else {
         setMessage({
           type: "error",
-          text: data.message || "Failed to update username",
+          text: data.message || t('settings_errorUsernameUpdate'),
         });
       }
     } catch (error) {
-      setMessage({ type: "error", text: "Network error. Please try again." });
+      setMessage({ type: "error", text: t('settings_networkError') });
     } finally {
       setLoading({ ...loading, username: false });
     }
@@ -54,20 +56,17 @@ const SettingsComponent = () => {
     e.preventDefault();
 
     if (!password.trim()) {
-      setMessage({ type: "error", text: "Password cannot be empty" });
+      setMessage({ type: "error", text: t('settings_errorPasswordEmpty') });
       return;
     }
 
     if (password !== confirmPassword) {
-      setMessage({ type: "Error", text: "Passwords do not match" });
+      setMessage({ type: "error", text: t('settings_errorPasswordsDoNotMatch') });
       return;
     }
 
     if (password.length < 6) {
-      setMessage({
-        type: "error",
-        text: "Password must be at least 6 characters",
-      });
+      setMessage({ type: "error", text: t('settings_errorPasswordMinLength') });
       return;
     }
 
@@ -87,17 +86,17 @@ const SettingsComponent = () => {
       const data = await response.json();
 
       if (response.ok) {
-        setMessage({ type: "success", text: "Password updated successfully!" });
+        setMessage({ type: "success", text: t('settings_successPassword') });
         setPassword("");
         setConfirmPassword("");
       } else {
         setMessage({
           type: "error",
-          text: data.message || "Failed to update password.",
+          text: data.message || t('settings_errorPasswordUpdate'),
         });
       }
-    } catch (Error) {
-      setMessage({ type: "error", text: "Network error. Please try again." });
+    } catch (error) {
+      setMessage({ type: "error", text: t('settings_networkError') });
     } finally {
       setLoading({ ...loading, password: false });
     }
@@ -122,31 +121,29 @@ const SettingsComponent = () => {
             htmlFor="userNameInput"
             className="block mb-2.5 text-xl font-bold text-black dark:text-white"
           >
-            Change your username
+            {t('settings_usernameTitle')}
           </label>
           <div className="flex max-w-md">
             <input
               type="text"
               id="userNameInput"
               value={username}
-              onChange={(e) => {
-                setUsername(e.target.value);
-              }}
+              onChange={(e) => setUsername(e.target.value)}
               className="text-black bg-white dark:bg-black dark:text-white border dark:border-white border-black placeholder:text-gray-600 text-heading text-sm rounded-l block flex-1 px-3 py-2.5 shadow-xs"
-              placeholder="Enter new username"
+              placeholder={t('settings_usernamePlaceholder')}
               required
             />
           </div>
           <p className="mt-1 text-sm text-gray-400">
-            Current username: {user?.username}
+            {t('settings_currentUsername', { username: user?.username })}
           </p>
           <button
             type="button"
             onClick={handleUsernameChange}
             disabled={loading.username}
-            className="text-black bg-white dark:bg-black dark:text-white border hover:bg-gray-200 dark:hover:bg-gray-900 mt-3  active:ring-1 focus:ring-neutral-tertiary-soft shadow-xs font-medium leading-5 rounded text-sm px-4 py-2.5 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+            className="text-black bg-white dark:bg-black dark:text-white border hover:bg-gray-200 dark:hover:bg-gray-900 mt-3 active:ring-1 focus:ring-neutral-tertiary-soft shadow-xs font-medium leading-5 rounded text-sm px-4 py-2.5 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading.username ? "Changing..." : "Change"}
+            {loading.username ? t('settings_changingButton') : t('settings_changeButton')}
           </button>
         </div>
         <div>
@@ -154,7 +151,7 @@ const SettingsComponent = () => {
             htmlFor="passwordInput"
             className="block mb-2.5 text-xl font-bold text-black dark:text-white"
           >
-            Change your password
+            {t('settings_passwordTitle')}
           </label>
           <div className="grid gap-3 max-w-md">
             <div className="flex">
@@ -164,7 +161,7 @@ const SettingsComponent = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="text-black bg-white dark:bg-black dark:text-white border dark:border-white border-black placeholder:text-gray-600 text-sm rounded block flex-1 px-3 py-2.5 shadow-xs"
-                placeholder="Enter new password"
+                placeholder={t('settings_passwordPlaceholder')}
                 required
               />
             </div>
@@ -172,8 +169,8 @@ const SettingsComponent = () => {
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="text-black bg-white dark:bg-black dark:text-white border dark:border-white border-black text-sm rounded  block w-full px-3 py-2.5 shadow-xs placeholder:text-gray-600"
-              placeholder="Confirm new password"
+              className="text-black bg-white dark:bg-black dark:text-white border dark:border-white border-black text-sm rounded block w-full px-3 py-2.5 shadow-xs placeholder:text-gray-600"
+              placeholder={t('settings_confirmPasswordPlaceholder')}
               required
             />
           </div>
@@ -183,7 +180,7 @@ const SettingsComponent = () => {
             disabled={loading.password}
             className="text-black bg-white dark:bg-black dark:text-white border hover:bg-gray-200 dark:hover:bg-gray-900 mt-3 shadow-xs font-medium leading-5 rounded text-sm px-4 py-2.5 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading.password ? "Changing..." : "Change"}
+            {loading.password ? t('settings_changingButton') : t('settings_changeButton')}
           </button>
         </div>
       </div>

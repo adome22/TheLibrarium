@@ -4,14 +4,16 @@ import { PaginationComp } from "./PaginationComp";
 import { useState, useEffect} from "react";
 import { useAuth } from '../hooks/useAuth';
 import { useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";      // <-- added
 
 const UserBookList = () => {
+  const { t } = useTranslation();                     // <-- added
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [pagination, setPagination] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1); // Add current page state
+  const [currentPage, setCurrentPage] = useState(1);
 
   const { token, user, isLoggedIn } = useAuth();
   const navigate = useNavigate();
@@ -20,14 +22,14 @@ const UserBookList = () => {
 
   const fetchBooks = async (searchQuery = '', page = 1) => {
     if (!isLoggedIn() || !token) {
-      setError('Please login to view your books');
+      setError(t('bookList_errorPleaseLogin'));       // <-- translated
       setLoading(false);
       return;
     }
 
     setLoading(true);
     setError(null);
-    setCurrentPage(page); // Update current page when fetching
+    setCurrentPage(page);
     
     try {
       const baseUrl = `${API_URL}/api/user/books`;
@@ -50,7 +52,7 @@ const UserBookList = () => {
       
       if (!response.ok) {
         if (response.status === 401) {
-          setError('Session expired. Please login again.');
+          setError(t('bookList_errorSessionExpired')); // <-- translated
         }
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -70,13 +72,12 @@ const UserBookList = () => {
 
   const handleSearch = (searchQuery) => {
     setSearchTerm(searchQuery);
-    setCurrentPage(1); // Reset to first page on new search
+    setCurrentPage(1);
     fetchBooks(searchQuery, 1);
   };
 
   const handlePageChange = (page) => {
     fetchBooks(searchTerm, page);
-    // Scroll to top when changing pages for better UX
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -105,14 +106,25 @@ const UserBookList = () => {
 
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-          Error: {error}
+          {t('common.error')}: {error}    {/* we haven't added common.error yet – see note below */}
         </div>
       )}
 
       {pagination && (
         <div className="mx-8 text-gray-600 dark:text-gray-400">
-          Showing {(pagination.current_page - 1) * pagination.limit + 1} to {Math.min(pagination.current_page * pagination.limit, pagination.total_items)} of {pagination.total_items} books
-          {searchTerm && ` for "${searchTerm}"`}
+          {searchTerm
+            ? t('bookList_showingInfoWithSearch', {
+                start: (pagination.current_page - 1) * pagination.limit + 1,
+                end: Math.min(pagination.current_page * pagination.limit, pagination.total_items),
+                total: pagination.total_items,
+                searchTerm
+              })
+            : t('bookList_showingInfo', {
+                start: (pagination.current_page - 1) * pagination.limit + 1,
+                end: Math.min(pagination.current_page * pagination.limit, pagination.total_items),
+                total: pagination.total_items
+              })
+          }
         </div>
       )}
 
@@ -143,8 +155,8 @@ const UserBookList = () => {
           <div className="text-center py-12">
             <p className="text-gray-500 text-lg">
               {searchTerm 
-                ? `No books found for "${searchTerm}"`
-                : 'No books available'
+                ? t('bookList_noBooksFound', { searchTerm })
+                : t('bookList_noBooksAvailable')
               }
             </p>
           </div>
@@ -154,7 +166,7 @@ const UserBookList = () => {
       {loading && books.length === 0 && (
         <div className="text-center py-12">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-brand"></div>
-          <p className="mt-4 text-gray-500">Searching books...</p>
+          <p className="mt-4 text-gray-500">{t('bookList_loadingSearching')}</p>
         </div>
       )}
     </div>
