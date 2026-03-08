@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="deepgreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#134e5e"/>
+      <stop offset="100%" style="stop-color:#71b280"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffecd2"/>
+      <stop offset="100%" style="stop-color:#fcb69f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer seal ring -->
+  <circle cx="32" cy="32" r="31" fill="#0d3b2e"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#81c784" stroke-width="1" stroke-dasharray="3,2"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#81c784" stroke-width="0.5" opacity="0.5"/>
+
+  <!-- Inner background -->
+  <circle cx="32" cy="32" r="24" fill="#0d3b2e"/>
+
+  <!-- Open book icon, clean vector -->
+  <!-- Left cover -->
+  <path d="M9 23 Q9 21 11 21 L29 22 L29 43 L11 42 Q9 42 9 40 Z" fill="#1b5e3b"/>
+  <path d="M9 23 Q9 21 11 21 L14 21.3 L14 42.2 L11 42 Q9 42 9 40 Z" fill="#134d30"/>
+  <!-- Right cover -->
+  <path d="M35 22 L53 21 Q55 21 55 23 L55 40 Q55 42 53 42 L35 43 Z" fill="#1b5e3b"/>
+  <path d="M52 21 L55 21 Q55 21 55 23 L55 40 Q55 42 53 42 L50 42.2 L50 21.3 Z" fill="#134d30"/>
+
+  <!-- Pages (white) -->
+  <path d="M14 21.5 L29 22 L29 43 L14 42.5 Z" fill="#faf8f0"/>
+  <path d="M35 22 L50 21.5 L50 42.5 L35 43 Z" fill="#faf8f0"/>
+
+  <!-- Spine -->
+  <path d="M29 22 Q32 23.5 35 22 L35 43 Q32 41.5 29 43 Z" fill="#81c784"/>
+
+  <!-- Text lines left page -->
+  <line x1="17" y1="27" x2="27" y2="27.2" stroke="#ccc" stroke-width="0.8"/>
+  <line x1="17" y1="30" x2="27" y2="30.2" stroke="#ccc" stroke-width="0.8"/>
+  <line x1="17" y1="33" x2="27" y2="33.2" stroke="#ccc" stroke-width="0.8"/>
+  <line x1="17" y1="36" x2="24" y2="36.1" stroke="#ccc" stroke-width="0.8"/>
+
+  <!-- Text lines right page -->
+  <line x1="37" y1="27.2" x2="47" y2="27" stroke="#ccc" stroke-width="0.8"/>
+  <line x1="37" y1="30.2" x2="47" y2="30" stroke="#ccc" stroke-width="0.8"/>
+  <line x1="37" y1="33.2" x2="47" y2="33" stroke="#ccc" stroke-width="0.8"/>
+  <line x1="37" y1="36.1" x2="44" y2="36" stroke="#ccc" stroke-width="0.8"/>
+
+  <!-- Circular text - "THE LIBRARIUM" -->
+  <path id="arc-top" d="M 8,32 A 24,24 0 0,1 56,32" fill="none"/>
+  <text font-family="Georgia, serif" font-size="5.5" font-weight="bold" fill="#81c784" letter-spacing="1.5">
+    <textPath href="#arc-top" startOffset="8%">THE LIBRARIUM</textPath>
+  </text>
+
+  <!-- Bottom small star ornaments -->
+  <text x="32" y="60" font-family="serif" font-size="6" fill="#81c784" text-anchor="middle">✦</text>
+</svg>

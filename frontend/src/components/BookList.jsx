@@ -18,10 +18,11 @@ const BookList = () => {
   const navigate = useNavigate();
 
   const fetchBooks = async (searchQuery = '', page = 1) => {
+    
     setLoading(true);
     setError(null);
     setCurrentPage(page);
-
+  
     try {
       const baseUrl = `${API_URL}/api/books`;
       const params = new URLSearchParams({ page: page.toString(), limit: '10' });
@@ -60,6 +61,7 @@ const BookList = () => {
     fetchBooks();
   }, []);
 
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex mx-5 items-center justify-between mb-8">
@@ -83,23 +85,23 @@ const BookList = () => {
         <div className="mb-4 mx-6 text-gray-600 dark:text-gray-400">
           {searchTerm
             ? t('bookList_showingInfoWithSearch', {
-                start: (pagination.current_page - 1) * pagination.limit + 1,
-                end: Math.min(pagination.current_page * pagination.limit, pagination.total_items),
-                total: pagination.total_items,
-                searchTerm
-              })
+              start: (pagination.current_page - 1) * pagination.limit + 1,
+              end: Math.min(pagination.current_page * pagination.limit, pagination.total_items),
+              total: pagination.total_items,
+              searchTerm
+            })
             : t('bookList_showingInfo', {
-                start: (pagination.current_page - 1) * pagination.limit + 1,
-                end: Math.min(pagination.current_page * pagination.limit, pagination.total_items),
-                total: pagination.total_items
-              })
+              start: (pagination.current_page - 1) * pagination.limit + 1,
+              end: Math.min(pagination.current_page * pagination.limit, pagination.total_items),
+              total: pagination.total_items
+            })
           }
         </div>
       )}
 
       {books.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 ">
             {books.map((book) => (
               <BookCard key={book.isbn} book={book} onClick={handleBookClick} />
             ))}
@@ -127,7 +129,7 @@ const BookList = () => {
         )
       )}
 
-      {loading && books.length === 0 && (
+      {loading && (
         <div className="text-center py-12">
           <div className="inline-block animate-spin text-blue-600 rounded-full h-12 w-12 border-b-2"></div>
           <p className="mt-4 text-gray-500">{t('bookList_loadingSearching')}</p>

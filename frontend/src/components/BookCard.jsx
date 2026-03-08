@@ -29,7 +29,7 @@ const BookCard = ({ book, onClick }) => {
 
   return (
     <div
-      className="max-w-100 border border-black dark:border-white rounded-lg mx-5 my-10 hover:scale-105 duration-300 cursor-pointer"
+      className="max-w-100 border border-black dark:border-white rounded-lg mx-5 my-10 hover:scale-105 duration-300 cursor-pointer shadow-lg shadow-[rgba(0,0,15)0.5]"
       onClick={handleClick}
     >
       <div className="h-64 overflow-hidden rounded-t-lg">

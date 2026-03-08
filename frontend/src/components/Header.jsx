@@ -1,12 +1,13 @@
 import { Link } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 import UserDropdown from "./UserDropdown";
-import LanguageSwitcher from "./LanguageSwitcher";  // <-- import
-import { useTranslation } from "react-i18next";     // <-- import
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useTranslation } from "react-i18next";
+
 
 const Header = () => {
   const { user, isLoggedIn } = useAuth();
-  const { t } = useTranslation();                    // <-- use hook
+  const { t } = useTranslation();
   const loggedIn = isLoggedIn() && user;
 
   return (
@@ -14,7 +15,11 @@ const Header = () => {
       <div className="p-4">
         <div className="flex items-center justify-between">
           <Link to="/">
-            <div className="text-3xl font-bold">TheLibrarium</div>
+            <div className="flex items-center gap-5">
+              <img className="size-10" src="files/favicon-v2-modern.svg" />
+              <div className="text-3xl font-bold">TheLibrarium</div>
+            </div>
+
           </Link>
 
           <div className="flex items-center gap-4">   {/* added gap */}
