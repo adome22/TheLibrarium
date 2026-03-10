@@ -18,11 +18,11 @@ const BookList = () => {
   const navigate = useNavigate();
 
   const fetchBooks = async (searchQuery = '', page = 1) => {
-    
+
     setLoading(true);
     setError(null);
     setCurrentPage(page);
-  
+
     try {
       const baseUrl = `${API_URL}/api/books`;
       const params = new URLSearchParams({ page: page.toString(), limit: '10' });
@@ -64,16 +64,18 @@ const BookList = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <div className="flex mx-5 items-center justify-between mb-8">
+      <div className="flex mx-5 flex-col sm:flex-row items-center justify-between mb-8 gap-5">
         <SearchBar onSearch={handleSearch} isLoading={loading} />
-        {pagination?.total_pages > 1 && (
+      </div>
+      {pagination?.total_pages > 1 && (
+        <div className="ml-5 mb-5">
           <PaginationComp
             currentPage={currentPage}
             totalPages={pagination.total_pages}
             onPageChange={handlePageChange}
           />
+        </div>
         )}
-      </div>
 
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
@@ -82,7 +84,7 @@ const BookList = () => {
       )}
 
       {pagination && (
-        <div className="mb-4 mx-6 text-gray-600 dark:text-gray-400">
+        <div className="ml-6 text-gray-600 dark:text-gray-400">
           {searchTerm
             ? t('bookList_showingInfoWithSearch', {
               start: (pagination.current_page - 1) * pagination.limit + 1,
@@ -98,44 +100,47 @@ const BookList = () => {
           }
         </div>
       )}
-
-      {books.length > 0 ? (
-        <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 ">
-            {books.map((book) => (
-              <BookCard key={book.isbn} book={book} onClick={handleBookClick} />
-            ))}
-          </div>
-          {pagination?.total_pages > 1 && (
-            <div className="ml-5">
-              <PaginationComp
-                currentPage={currentPage}
-                totalPages={pagination.total_pages}
-                onPageChange={handlePageChange}
-              />
+      <div className="flex flex-col items-center">
+        {books.length > 0 ? (
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 ">
+              {books.map((book) => (
+                <BookCard key={book.isbn} book={book} onClick={handleBookClick} />
+              ))}
             </div>
-          )}
-        </>
-      ) : (
-        !loading && (
-          <div className="text-center py-12">
-            <p className="text-gray-500 text-lg">
-              {searchTerm
-                ? t('bookList_noBooksFound', { searchTerm })
-                : t('bookList_noBooksAvailable')
-              }
-            </p>
-          </div>
-        )
-      )}
 
-      {loading && (
-        <div className="text-center py-12">
-          <div className="inline-block animate-spin text-blue-600 rounded-full h-12 w-12 border-b-2"></div>
-          <p className="mt-4 text-gray-500">{t('bookList_loadingSearching')}</p>
+          </>
+        ) : (
+          !loading && (
+            <div className="text-center py-12">
+              <p className="text-gray-500 text-lg">
+                {searchTerm
+                  ? t('bookList_noBooksFound', { searchTerm })
+                  : t('bookList_noBooksAvailable')
+                }
+              </p>
+            </div>
+          )
+        )}
+
+        {loading && (
+          <div className="text-center py-12">
+            <div className="inline-block animate-spin text-blue-600 rounded-full h-12 w-12 border-b-2"></div>
+            <p className="mt-4 text-gray-500">{t('bookList_loadingSearching')}</p>
+          </div>
+        )}
+      </div>
+      {pagination?.total_pages > 1 && (
+        <div className="ml-5">
+          <PaginationComp
+            currentPage={currentPage}
+            totalPages={pagination.total_pages}
+            onPageChange={handlePageChange}
+          />
         </div>
       )}
     </div>
+
   );
 };
 

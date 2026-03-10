@@ -13,7 +13,7 @@ import pt from '../locales/pt/translation.json';
 
 const resources = {
   en: { translation: en },
-  fi: { translation: fi},
+  fi: { translation: fi },
   es: { translation: es },
   fr: { translation: fr },
   de: { translation: de },

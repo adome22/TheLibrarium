@@ -17,13 +17,13 @@ const Header = () => {
           <Link to="/">
             <div className="flex items-center gap-5">
               <img className="size-10" src="files/favicon-v2-modern.svg" />
-              <div className="text-3xl font-bold">TheLibrarium</div>
+              <div className="text-3xl font-bold hidden sm:block">TheLibrarium</div>
             </div>
 
           </Link>
 
-          <div className="flex items-center gap-4">   {/* added gap */}
-            <LanguageSwitcher />                       {/* placed before auth buttons */}
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher />
             <div className="flex gap-2">
               {loggedIn ? (
                 <UserDropdown />

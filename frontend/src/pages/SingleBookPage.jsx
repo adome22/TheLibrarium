@@ -61,20 +61,14 @@ const SingleBookPage = () => {
       const data = await response.json();
       setHasBook(true);
 
-      alert(t('singleBook_addSuccess'));
     } catch (error) {
       console.error("Error adding book:", error);
-      alert(`${t('errorLabel')} ${error.message}`);
     } finally {
       setIsAddingBook(false);
     }
   };
 
   const handleRemoveBook = async () => {
-    if (!window.confirm(t('singleBook_confirmRemove'))) {
-      return;
-    }
-
     try {
       setIsRemovingBook(true);
       const token = localStorage.getItem("token");
@@ -91,7 +85,6 @@ const SingleBookPage = () => {
       );
 
       if (response.status === 401) {
-        alert(t('singleBook_manageLoginPrompt'));
         navigate("/sign-in");
         return;
       }
@@ -103,10 +96,8 @@ const SingleBookPage = () => {
 
       setHasBook(false);
 
-      alert(t('singleBook_removeSuccess'));
     } catch (error) {
       console.error("Error removing book: ", error);
-      alert(`${t('errorLabel')} ${error.message}`);
     } finally {
       setIsRemovingBook(false);
     }

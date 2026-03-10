@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { useTranslation } from "react-i18next";   // <-- add
+import { useTranslation } from "react-i18next";
 
 const SearchBar = ({ onSearch, isLoading = false }) => {
-  const { t } = useTranslation();                  // <-- add
+  const { t } = useTranslation();
   const [searchTerm, setSearchTerm] = useState('');
 
   const handleSubmit = (e) => {
@@ -17,7 +17,7 @@ const SearchBar = ({ onSearch, isLoading = false }) => {
   };
 
   return (
-    <div className="w-100">
+    <div className="w-full md:w-1/3">
       <form onSubmit={handleSubmit}>
         <label
           htmlFor="search"

@@ -4,10 +4,10 @@ import { PaginationComp } from "./PaginationComp";
 import { useState, useEffect} from "react";
 import { useAuth } from '../hooks/useAuth';
 import { useNavigate } from "react-router";
-import { useTranslation } from "react-i18next";      // <-- added
+import { useTranslation } from "react-i18next";
 
 const UserBookList = () => {
-  const { t } = useTranslation();                     // <-- added
+  const { t } = useTranslation();
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -22,7 +22,7 @@ const UserBookList = () => {
 
   const fetchBooks = async (searchQuery = '', page = 1) => {
     if (!isLoggedIn() || !token) {
-      setError(t('bookList_errorPleaseLogin'));       // <-- translated
+      setError(t('bookList_errorPleaseLogin'));
       setLoading(false);
       return;
     }
@@ -52,7 +52,7 @@ const UserBookList = () => {
       
       if (!response.ok) {
         if (response.status === 401) {
-          setError(t('bookList_errorSessionExpired')); // <-- translated
+          setError(t('bookList_errorSessionExpired'));
         }
         throw new Error(`HTTP error! status: ${response.status}`);
       }
