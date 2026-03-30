@@ -9,13 +9,15 @@ import apiRoutes from "./routes/apiRoutes.js";
 const app = express();
 const PORT = 5000;
 
+// Load environment variables from .env file.
 dotenv.config();
 
+// Helmet sets different HTTP headers for security preventing XSS and MIME sniffing, for example.
 app.use(helmet());
 
 // Applied globally
 const requestLimiter = rateLimit({
-  windowMs: 1 * 60 * 1000, // 15 minutes
+  windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100, // Limit per IP per windowMs
   message: { error: "Too many requests, please try again later."},
   standardHeaders: true,
@@ -31,29 +33,35 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
 })
 
+// Applies the request limiter rate limit globally.
 app.use(requestLimiter);
 
-
+// CORS configuration, allowing only specific frontend origins.
 app.use(
   cors({
     origin: [
-      "http://localhost:5173",
-      "https://the-librarium.vercel.app"
+      "http://localhost:5173", // development
+      "https://the-librarium.vercel.app" // Production
     ],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+// Parsing incoming JSON requests.
 app.use(express.json());
 
+// Applies stricter auth limiter rate limit to login and register routes.
 app.use('/api/login', authLimiter);
 app.use('/api/register', authLimiter);
 
+// Mounts all API routes under /api.
 app.use("/api", apiRoutes);
 
+// 
 app.use((req, res) => {
   res.status(404).json({ error: "Route not found" });
 });
 
+// Starts the server on specified PORT
 app.listen(PORT, () => {
   console.log(`App is running on PORT ${PORT}`);
 });

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
-import { useTranslation } from "react-i18next";   // <-- add
+import { useTranslation } from "react-i18next";
 
 const SettingsComponent = () => {
-  const { t } = useTranslation();                  // <-- add
+  const { t } = useTranslation();
   const { user, setUser } = useAuth();
   const [username, setUsername] = useState(user?.username || "");
   const [password, setPassword] = useState("");

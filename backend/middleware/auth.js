@@ -3,6 +3,8 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+// https://www.slingacademy.com/article/authentication-authorization-expressjs-jwt/
+
 export const authenticateToken = (req, res, next) => {
   try {
     const authHeader = req.headers['authorization'];

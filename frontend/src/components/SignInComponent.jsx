@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from 'react-router-dom';
-import { useTranslation } from "react-i18next";   // <-- add
+import { useTranslation } from "react-i18next";
 
 const SignInComponent = () => {
-  const { t } = useTranslation();                  // <-- add
+  const { t } = useTranslation();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');

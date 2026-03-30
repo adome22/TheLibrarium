@@ -2,7 +2,9 @@ import bcrypt from "bcryptjs";
 import pool from "../config/db.js";
 
 export const updateUsername = async (req, res) => {
+    // Get the username from the request body
     const { username } = req.body;
+    // Get the user id from the request
     const userId = req.user.userId;
 
     try {
@@ -19,6 +21,7 @@ export const updateUsername = async (req, res) => {
             [username.trim(), userId]
         );
 
+        // Error for existing username
         if (checkUsername.rows.length > 0) {
             return res.status(409).json({ error: "Username is already taken" });
         }
@@ -28,33 +31,36 @@ export const updateUsername = async (req, res) => {
             "UPDATE users SET username = $1 WHERE id = $2 RETURNING id, username",
             [username.trim(), userId]
         );
-
+        // Error for user not found
         if (userResult.rows.length === 0) {
             return res.status(404).json({ message: "User not found"})
         }
        
-        // Success message
+        // Success message as JSON
         res.json({
             success: true,
             message: "Username updated successfully",
             user: userResult.rows[0],
         });
     } catch (error) {
+        // Logging the full error to the server console
         console.error("Username update error", error);
-        res.status(500).json({ message: "Server error updaing username" });
+        // Sending a generic 500 error to the client.
+        res.status(500).json({ message: "Server error updating username" });
     }
 };
 
 export const updatePassword = async (req, res) => {
+    // Get the password and current password from the request body
     const { password, currentPassword } = req.body;
+    // Get the user id from the request
     const userId = req.user.userId;
 
     try {
-
-        // Error handling password
-        if (!password || password.length < 6) {
+        // Error handling password, checking for password that is empty or less than 8 characters
+        if (!password || password.length < 8) {
             return res.status(400).json({
-                message: "Password must be at least 6 characters long",
+                message: "Password must be at least 8 characters long",
             });
         }
 
@@ -64,12 +70,14 @@ export const updatePassword = async (req, res) => {
             [userId]
         );
 
+        // Error for user not found
         if (userResult.rows.length === 0) {
             return res.status(404).json({ message: "User not found" });
         }
 
         // Check if current password matches
         if (currentPassword) {
+            //
             const isValidPassword = await bcrypt.compare(
                 currentPassword,
                 userResult.rows[0].password_hash
@@ -82,7 +90,7 @@ export const updatePassword = async (req, res) => {
             }
         }
         // Hash the password
-        const hashedPassword = await bcrypt.hash(password, 8);
+        const hashedPassword = await bcrypt.hash(password, 12);
         
         // Update the old password_hash with a new password
         await pool.query(
@@ -96,7 +104,9 @@ export const updatePassword = async (req, res) => {
             message: "Password updated successfully",
         });
     } catch (error) {
+        // Logging the full error to the server console
         console.error("Password update error:", error);
+        // Sending a generic 500 error to the client.
         res.status(500).json({ message: "Server error updating password"});
     }
 }
