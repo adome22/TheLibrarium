@@ -1,8 +1,8 @@
 import BookCard from "./BookCard";
 import SearchBar from "./SearchBar";
 import { PaginationComp } from "./PaginationComp";
-import { useState, useEffect} from "react";
-import { useAuth } from '../hooks/useAuth';
+import { useState, useEffect, useCallback } from "react";
+import { useAuth } from '../context/AuthContext';
 import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 
@@ -15,60 +15,60 @@ const UserBookList = () => {
   const [pagination, setPagination] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const { token, user, isLoggedIn } = useAuth();
+  const { isLoggedIn, loading: authLoading } = useAuth();
   const navigate = useNavigate();
 
   const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-  const fetchBooks = async (searchQuery = '', page = 1) => {
-    if (!isLoggedIn() || !token) {
-      setError(t('bookList_errorPleaseLogin'));
-      setLoading(false);
-      return;
-    }
+  const fetchBooks = useCallback(async (searchQuery = '', page = 1) => {
+    if (!isLoggedIn) return;
 
     setLoading(true);
     setError(null);
     setCurrentPage(page);
-    
+
     try {
       const baseUrl = `${API_URL}/api/user/books`;
       const params = new URLSearchParams({
         page: page.toString(),
         limit: '9'
       });
-      
+
       if (searchQuery) {
         params.append('q', searchQuery);
       }
 
       const url = `${baseUrl}?${params.toString()}`;
-      
+
       const response = await fetch(url, {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      })
-      
+        credentials: 'include'
+      });
+
       if (!response.ok) {
         if (response.status === 401) {
           setError(t('bookList_errorSessionExpired'));
         }
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-      
+
       const book = await response.json();
-      
+
       setBooks(book.data || []);
       setPagination(book.pagination || null);
-      
+
     } catch (err) {
       setError(err.message);
       console.error('Error fetching books:', err);
     } finally {
       setLoading(false);
     }
-  };
+  }, [isLoggedIn, API_URL, t]);
+
+  useEffect(() => {
+    if (!authLoading && isLoggedIn) {
+      fetchBooks();
+    }
+  }, [authLoading, isLoggedIn, fetchBooks]);
 
   const handleSearch = (searchQuery) => {
     setSearchTerm(searchQuery);
@@ -85,23 +85,21 @@ const UserBookList = () => {
     navigate(`/book/${encodeURIComponent(book.book_isbn)}`);
   };
 
-  useEffect(() => {
-    fetchBooks();
-  }, []);
+
 
   return (
     <div className="mx-auto px-4 py-8 w-4/5">
       <div className="mx-5 flex items-center justify-between mb-8">
         <SearchBar onSearch={handleSearch} isLoading={loading} />
         {pagination && pagination.total_pages > 1 && (
-            <div className="">
-              <PaginationComp 
-                currentPage={currentPage}
-                totalPages={pagination.total_pages}
-                onPageChange={handlePageChange}
-              />
-            </div>
-          )}
+          <div className="">
+            <PaginationComp
+              currentPage={currentPage}
+              totalPages={pagination.total_pages}
+              onPageChange={handlePageChange}
+            />
+          </div>
+        )}
       </div>
 
       {error && (
@@ -114,16 +112,16 @@ const UserBookList = () => {
         <div className="mx-8 text-gray-600 dark:text-gray-400">
           {searchTerm
             ? t('bookList_showingInfoWithSearch', {
-                start: (pagination.current_page - 1) * pagination.limit + 1,
-                end: Math.min(pagination.current_page * pagination.limit, pagination.total_items),
-                total: pagination.total_items,
-                searchTerm
-              })
+              start: (pagination.current_page - 1) * pagination.limit + 1,
+              end: Math.min(pagination.current_page * pagination.limit, pagination.total_items),
+              total: pagination.total_items,
+              searchTerm
+            })
             : t('bookList_showingInfo', {
-                start: (pagination.current_page - 1) * pagination.limit + 1,
-                end: Math.min(pagination.current_page * pagination.limit, pagination.total_items),
-                total: pagination.total_items
-              })
+              start: (pagination.current_page - 1) * pagination.limit + 1,
+              end: Math.min(pagination.current_page * pagination.limit, pagination.total_items),
+              total: pagination.total_items
+            })
           }
         </div>
       )}
@@ -134,7 +132,7 @@ const UserBookList = () => {
             {books.map((book) => (
               <BookCard
                 key={book.isbn}
-                book={book} 
+                book={book}
                 onClick={handleBookClick}
               />
             ))}
@@ -142,7 +140,7 @@ const UserBookList = () => {
 
           {pagination && pagination.total_pages > 1 && (
             <div className="ml-5">
-              <PaginationComp 
+              <PaginationComp
                 currentPage={currentPage}
                 totalPages={pagination.total_pages}
                 onPageChange={handlePageChange}
@@ -154,7 +152,7 @@ const UserBookList = () => {
         !loading && (
           <div className="text-center py-12">
             <p className="text-gray-500 text-lg">
-              {searchTerm 
+              {searchTerm
                 ? t('bookList_noBooksFound', { searchTerm })
                 : t('bookList_noBooksAvailable')
               }

@@ -10,14 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@nextui-org/react": "^2.6.11",
-    "@stackframe/react": "^2.8.56",
     "@tailwindcss/vite": "^4.1.16",
     "flowbite": "^3.1.2",
     "flowbite-react": "^0.12.10",
     "i18next": "^25.8.13",
     "i18next-browser-languagedetector": "^8.2.1",
-    "lucide-react": "^0.552.0",
+    "lucide-react": "^1.8.0",
     "next-themes": "^0.4.6",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",

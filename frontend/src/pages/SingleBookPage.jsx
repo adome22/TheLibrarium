@@ -29,16 +29,12 @@ const SingleBookPage = () => {
   const handleAddBook = async () => {
     try {
       setIsAddingBook(true);
-      const token = localStorage.getItem("token");
-
       const response = await fetch(
         `${API_URL}/api/user/books/${encodeURIComponent(isbn)}`,
         {
           method: "POST",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
+          credentials: 'include',
+          headers: {"Content-Type": "application/json"},
         }
       );
 
@@ -71,16 +67,12 @@ const SingleBookPage = () => {
   const handleRemoveBook = async () => {
     try {
       setIsRemovingBook(true);
-      const token = localStorage.getItem("token");
-
       const response = await fetch(
         `${API_URL}/api/user/books/${encodeURIComponent(isbn)}`,
         {
           method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
+          credentials: 'include',
+          headers: { "Content-Type": "application/json"},
         }
       );
 
@@ -111,22 +103,11 @@ const SingleBookPage = () => {
           `${API_URL}/api/books/${encodeURIComponent(isbn)}`
         );
 
-        const responseText = await response.text();
-
         if (!response.ok) {
           throw new Error("Book not found");
         }
 
-        let bookData;
-        try {
-          bookData = JSON.parse(responseText);
-        } catch (parseError) {
-          console.error("JSON parse error:", parseError);
-          throw new Error("Invalid JSON response from server");
-        } finally {
-          setLoading(false);
-        }
-
+        const bookData = await response.json();
         setBook(bookData);
       } catch (error) {
         setError(error.message);
@@ -136,7 +117,7 @@ const SingleBookPage = () => {
     };
 
     fetchBook();
-  }, [isbn]);
+  }, [isbn, API_URL]);
 
   if (loading) return <div className="text-center p-8">{t('singleBook_loading')}</div>;
   if (error)

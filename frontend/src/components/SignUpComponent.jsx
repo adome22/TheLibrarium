@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { useAuth } from '../hooks/useAuth';
 import { useTranslation } from "react-i18next";
 
 const SignUpComponent = () => {
@@ -12,8 +11,6 @@ const SignUpComponent = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
   const navigate = useNavigate();
-
-  const { login } = useAuth();
 
   const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -27,7 +24,7 @@ const SignUpComponent = () => {
       return;
     }
 
-    if (password.length < 6) {
+    if (password.length < 8) {
       setError(t('signUp_errorPasswordMinLength'));
     }
 
@@ -44,6 +41,7 @@ const SignUpComponent = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ username, password }),
+        credentials: 'include'
       });
 
       const data = await response.json();
@@ -54,22 +52,9 @@ const SignUpComponent = () => {
 
       setSuccess(t('signUp_successAccountCreated'));
 
-      if (data.token) {
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("user", JSON.stringify(data.user));
-
-        if (login) {
-          login(data.token, data.user);
-        }
-
-        setTimeout(() => {
-          navigate("/dashboard");
-        }, 1500);
-      } else {
-        setTimeout(() => {
-          navigate("/sign-in");
-        }, 1500);
-      }
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 1500);
     } catch (error) {
       setError(error.message);
     } finally {
@@ -120,7 +105,7 @@ const SignUpComponent = () => {
             className="w-full p-2 border rounded text-black dark:text-white bg-white dark:bg-black border-black dark:border-white"
             placeholder={t('signUp_passwordPlaceholder')}
             required
-            minLength="6"
+            minLength="8"
           />
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
             {t('signUp_passwordHelper')}
@@ -136,7 +121,7 @@ const SignUpComponent = () => {
             className="w-full p-2 border rounded text-black dark:text-white bg-white dark:bg-black border-black dark:border-white"
             placeholder={t('signUp_confirmPasswordPlaceholder')}
             required
-            minLength="6"
+            minLength="8"
           />
         </div>
 

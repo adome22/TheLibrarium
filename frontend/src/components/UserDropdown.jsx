@@ -1,8 +1,9 @@
 import { useNavigate } from "react-router";
-import { useAuth } from "../hooks/useAuth";
+import { useAuth } from '../context/AuthContext';
 import { useRef, useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { useTranslation } from "react-i18next";
+import { Menu } from "lucide-react";
 
 const UserDropdown = () => {
   const { t } = useTranslation();
@@ -25,12 +26,12 @@ const UserDropdown = () => {
   };
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
+    const handleClickOutside = (e) => {
       if (
         dropdownRef.current &&
         buttonRef.current &&
-        !dropdownRef.current.contains(event.target) &&
-        !buttonRef.current.contains(event.target)
+        !dropdownRef.current.contains(e.target) &&
+        !buttonRef.current.contains(e.target)
       ) {
         setIsDropdownOpen(false);
       }
@@ -48,20 +49,25 @@ const UserDropdown = () => {
 
   return (
     <>
+      <div className="flex justify-center items-center">
+        <img
+          src="https://placehold.net/avatar-2.png"
+          alt={t('avatarAlt')}
+          className="w-10 h-full rounded-full"
+        />
+        <div className="font-medium ml-2">{user.username}</div>
+      </div>
       <button
         ref={buttonRef}
         type="button"
         onClick={toggleDropdown}
-        className="w-10 h-10 rounded-full cursor-pointer"
+        className="flex items-center justify-center w-10 h-10 rounded-lg cursor-pointer "
         aria-expanded={isDropdownOpen}
         aria-haspopup="true"
       >
-        <img
-          src="https://placehold.net/avatar-2.png"
-          alt={t('avatarAlt')}
-          className="w-full h-full rounded-full"
-        />
+        <Menu />
       </button>
+
 
       {isDropdownOpen && (
         <div

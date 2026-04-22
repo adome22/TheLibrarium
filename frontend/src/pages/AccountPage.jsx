@@ -2,74 +2,25 @@ import { Avatar } from "flowbite-react";
 import Header from "../components/Header";
 import UserBookList from "../components/UserBookList";
 import SettingsComponent from "../components/SettingsComponent";
-import { useAuth } from "../hooks/useAuth";
-import { useState, useEffect } from "react";
+import { useAuth } from '../context/AuthContext';
+import { useState, useEffect} from "react";
 import Footer from "../components/Footer";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom"
 
 const AccountPage = () => {
   const { t } = useTranslation();
-  const { token, user, isLoggedIn } = useAuth();
-  const [userDetails, setUserDetails] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { user, loading, isLoggedIn } = useAuth();
   const [activeTab, setActiveTab] = useState("collection");
-
-  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchUserDetails = async () => {
-      if (!isLoggedIn()) {
-        setLoading(false);
-        return;
-      }
+    if (!loading && !isLoggedIn) {
+      navigate("/sign-in");
+    }
+  }, [loading, isLoggedIn, navigate]);
 
-      try {
-        const response = await fetch(`${API_URL}/api/auth/profile`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          setUserDetails(data);
-        } else {
-          console.error("Failed to fetch user details");
-        }
-      } catch (error) {
-        console.error("Error fetching user details:", error);
-      } finally { 
-        setTimeout(() => {
-          setLoading(false);
-        }, 1000);
-      }
-    };
-
-    fetchUserDetails();
-  }, [token, isLoggedIn]);
-
-  if (!isLoggedIn()) {
-    return (
-      <div className="min-h-screen min-w-screen">
-        <Header />
-        <div className="flex items-center justify-center min-h-screen">
-          <div className="text-center p-8">
-            <h2 className="text-2xl font-bold mb-4">{t('account_pleaseLogin')}</h2>
-            <p className="text-gray-600 mb-6">{t('account_needToBeLoggedIn')}</p>
-            <a
-              href="/sign-in"
-              className="px-6 py-2 border bg-white text-black border-black dark:bg-black dark:text-white dark:border-white rounded-lg"
-            >
-              {t('account_logIn')}
-            </a>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (loading) {
+   if (loading) {
     return (
       <div className="min-h-screen min-w-screen">
         <Header />
@@ -84,10 +35,13 @@ const AccountPage = () => {
     );
   }
 
-  const displayName = userDetails?.username || user?.username || t('account_userFallback');
-  const joiningDate = userDetails?.created_at
-    ? new Date(userDetails.created_at).toLocaleDateString()
-    : "N/A";
+  if (!isLoggedIn) {
+    return null;
+  }
+  const displayName = user?.username || t('account_userFallback');
+  const joiningDate = user.created_at
+    ? new Date(user.created_at).toLocaleDateString()
+    : 'N/A'
 
   return (
     <div className="min-h-screen min-w-screen">
@@ -99,10 +53,10 @@ const AccountPage = () => {
             <Avatar img="https://placehold.net/avatar-2.png" size="xl"></Avatar>
             <div className="space-y-1 pl-5 font-medium dark:text-white">
               <div className="text-lg font-bold text-black dark:text-white">
-                {displayName}
+                { displayName }
               </div>
               <div className="text-md text-gray-500 dark:text-gray-400">
-                {t('account_joined', { date: joiningDate })}
+                {t('account_joined', { date: joiningDate })} 
               </div>
             </div>
           </div>

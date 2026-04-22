@@ -4,13 +4,16 @@ import pool from "../config/db.js";
 
 export const register = async (req, res) => {
     try {
+        
         const { username, password } = req.body;
         
         // Username and password validation
         if (!username || !password) {
             return res.status(400).json({ error: "Username and password required"});
         }
+        
 
+        // password length validation
         if (password.length < 8) {
             return res.status(400).json({ error: "Password must be at least 8 characters long" });
         }
@@ -44,11 +47,19 @@ export const register = async (req, res) => {
             { expiresIn: "1h"}
         );
 
+        // Set a cookie
+        res.cookie('token', token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production', // only HTTPS in production
+            sameSite: 'lax',
+            maxAge: 60 * 60 * 1000,
+            path: '/'
+        })
+
         // Success message
         res.status(201).json({
             message: "User created successfully",
-            user: newUser.rows[0],
-            token,
+            user: newUser.rows[0]
         });
            
     } catch (error) {
@@ -90,20 +101,38 @@ export const login = async (req, res) => {
             { expiresIn: "1h"}
         )
 
+        // Set a cookie
+        res.cookie('token', token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production', // only HTTPS in production
+            sameSite: 'lax',
+            maxAge: 60 * 60 * 1000,
+            path: '/'
+        })
+
         // Remove password hash from the response
         const { password_hash, ...userWithoutPassword } = user;
 
         // Success message
         res.json({
             message: "Login successful",
-            user: userWithoutPassword,
-            token,
+            user: userWithoutPassword
         });
     } catch (error) {
         console.error("Login error", error);
         res.status(500).json({ error: "Internal server error" });
     }
 };
+
+export const logout = (req, res) => {
+    res.clearCookie('token', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV = "production",
+        sameSite: 'lax',
+        path: '/'
+    });
+    res.json({ message: "Logged out successfully"})
+}
 
 export const getProfile = async (req, res) => {
     try {

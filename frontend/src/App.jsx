@@ -1,4 +1,3 @@
-
 import { Suspense } from "react";
 import { Route, Routes, Navigate} from "react-router-dom";
 import Providers from "./components/providers";

@@ -2,8 +2,6 @@ import Header from "../components/Header.jsx";
 import BookList from "../components/BookList.jsx";
 import Footer from "../components/Footer.jsx";
 
-
-
 const HomePage = () => {
   
   return (

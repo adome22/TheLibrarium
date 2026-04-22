@@ -18,7 +18,6 @@ const BookList = () => {
   const navigate = useNavigate();
 
   const fetchBooks = async (searchQuery = '', page = 1) => {
-
     setLoading(true);
     setError(null);
     setCurrentPage(page);

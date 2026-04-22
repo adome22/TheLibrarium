@@ -1,8 +1,6 @@
 export const PrivacyPolicy = () => {
   return (
     <>
-      
-
       <h1>Privacy Policy</h1>
       <p><strong>Last updated:</strong> February 24, 2026</p>
 

@@ -3,11 +3,15 @@ import dotenv from "dotenv";
 import cors from "cors";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet"
+import cookieParser from "cookie-parser";
 
 import apiRoutes from "./routes/apiRoutes.js";
 
 const app = express();
 const PORT = 5000;
+
+// Parses Cookie header and populates req.cookies with an object keyed by the cookie names. Used for auth.
+app.use(cookieParser());
 
 // Load environment variables from .env file.
 dotenv.config();
@@ -15,10 +19,11 @@ dotenv.config();
 // Helmet sets different HTTP headers for security preventing XSS and MIME sniffing, for example.
 app.use(helmet());
 
+
 // Applied globally
 const requestLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // Limit per IP per windowMs
+  max: 1000, // Limit per IP per windowMs
   message: { error: "Too many requests, please try again later."},
   standardHeaders: true,
   legacyHeaders: false,
@@ -44,6 +49,7 @@ app.use(
       "https://the-librarium.vercel.app" // Production
     ],
     allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true // Enables cross-origin cookie sharing
   })
 );
 // Parsing incoming JSON requests.
@@ -56,7 +62,6 @@ app.use('/api/register', authLimiter);
 // Mounts all API routes under /api.
 app.use("/api", apiRoutes);
 
-// 
 app.use((req, res) => {
   res.status(404).json({ error: "Route not found" });
 });
