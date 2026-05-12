@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 const BookCard = ({ book, onClick }) => {
   const { t } = useTranslation();
-  const imageUrls = [book.image_url_l, "https://placehold.co/400x500"].filter(Boolean);
+  const imageUrls = [book.image_url_l, "files/book-cover-placeholder.svg"].filter(Boolean);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [currentUrl, setCurrentUrl] = useState(imageUrls[0]);
 

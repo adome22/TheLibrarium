@@ -128,7 +128,7 @@ const SignUpComponent = () => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full p-3 border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white hover:dark:bg-gray-900 hover:bg-gray-100 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+          className="w-full p-3 border rounded text-black dark:text-white bg-white dark:bg-black border-black dark:border-white hover:dark:bg-gray-900 hover:bg-gray-100 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
         >
           {loading ? t('signUp_creatingAccountButton') : t('signUp_signUpButton')}
         </button>

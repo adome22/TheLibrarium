@@ -89,7 +89,7 @@ const UserBookList = () => {
 
   return (
     <div className="mx-auto px-4 py-8 w-4/5">
-      <div className="mx-5 flex items-center justify-between mb-8">
+      <div className="mx-5 flex flex-col md:flex-row items-center justify-between mb-8 space-y-4 md:space-y-0">
         <SearchBar onSearch={handleSearch} isLoading={loading} />
         {pagination && pagination.total_pages > 1 && (
           <div className="">

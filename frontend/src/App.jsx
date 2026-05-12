@@ -10,8 +10,6 @@ import SingleBookPage from "./pages/SingleBookPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 
-
-
 export default function App() {
   
   return (

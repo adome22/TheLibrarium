@@ -110,3 +110,36 @@ export const updatePassword = async (req, res) => {
         res.status(500).json({ message: "Server error updating password"});
     }
 }
+
+export const deleteUserAndData = async (req, res) => {
+    const userId = req.user.userId;
+
+    const client = await pool.connect();
+    try {
+        await client.query("BEGIN");
+
+        await client.query("DELETE FROM user_books WHERE user_id = $1", [userId]);
+
+        await client.query("DELETE FROM users WHERE id = $1", [userId]);
+
+        await client.query("COMMIT");
+
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+            path: "/",
+        })
+
+        return res.json({
+            success: true,
+            message: "Your account and all related data (collection books) have been permanently deleted.",
+        })
+    } catch(error) {
+        await client.query("ROLLBACK");
+        console.error("Account deletion error", error);
+        return res.status(500).json({ message: "Server error during account deletion."});
+    } finally {
+        client.release();
+    }
+}

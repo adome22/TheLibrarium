@@ -5,6 +5,7 @@ import SingleBookComponent from "../components/SingleBookComponent";
 import { useBookStatus } from "../hooks/useBookStatus";
 import Footer from "../components/Footer";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "../context/AuthContext";
 
 const SingleBookPage = () => {
   const { t } = useTranslation();
@@ -13,6 +14,7 @@ const SingleBookPage = () => {
   const [error, setError] = useState(null);
   const { isbn } = useParams();
   const navigate = useNavigate();
+  const { isLoggedIn } = useAuth();
 
   const {
     hasBook,
@@ -138,6 +140,7 @@ const SingleBookPage = () => {
           </button>
         </div>
 
+
         <div className="mb-10">
           <SingleBookComponent
             book={book}
@@ -147,6 +150,7 @@ const SingleBookPage = () => {
             isCheckingBookStatus={isCheckingBookStatus}
             isAddingBook={isAddingBook}
             isRemovingBook={isRemovingBook}
+            isLoggedIn={isLoggedIn}
           />
         </div>
       </div>

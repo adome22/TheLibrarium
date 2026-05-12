@@ -28,10 +28,6 @@ export const getUserBooks = async (req, res) => {
     // If q is provided
     if (q) {
       // Pushing matching columns to search conditions array. 
-      // ILIKE is for case-insensitive matching.
-      // LIKE is sufficient enough for numbers, since there is no casing.
-      // ::TEXT changes the number to text to allow LIKE search on numbers.
-      // PostgreSQL's full-text search via search_vector and plainto_tsquery, for more advanced matching
       // QueryParams.length + 1 is used, because the user id is in the search conditions array.
       searchConditions.push(`
         (b.book_title ILIKE $${queryParams.length + 1} OR

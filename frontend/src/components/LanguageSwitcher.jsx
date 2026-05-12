@@ -20,7 +20,6 @@ const LanguageSwitcher = () => {
 
   const changeLanguage = (code) => {
     i18n.changeLanguage(code);
-    localStorage.setItem('i18nextLng', code);
     setIsOpen(false);
   };
 

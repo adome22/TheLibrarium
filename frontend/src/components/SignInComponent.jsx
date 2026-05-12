@@ -60,7 +60,7 @@ const SignInComponent = () => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full p-3 border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white hover:dark:bg-gray-900 disabled:bg-gray-400"
+          className="w-full p-3 border rounded text-black dark:text-white bg-white dark:bg-black border-black dark:border-white hover:dark:bg-gray-900 disabled:bg-gray-400"
         >
           {loading ? t('signIn_loggingInButton') : t('signIn_loginButton')}
         </button>
