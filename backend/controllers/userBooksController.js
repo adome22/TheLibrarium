@@ -96,7 +96,6 @@ export const getUserBooks = async (req, res) => {
     // Sending a generic 500 error to the client.
     res.status(500).json({
       error: "Internal server error",
-      message: error.message,
     });
   }
 };
