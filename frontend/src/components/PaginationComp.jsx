@@ -1,8 +1,11 @@
 "use client";
 import { useTranslation } from "react-i18next";
 
-export function PaginationComp({ currentPage = 1, totalPages = 99, onPageChange }) {
+
+export function PaginationComp({ currentPage = 1, totalPages = 99, onPageChange, ariaLabel}) {
   const { t } = useTranslation();
+
+  const AriaLabelVal = ariaLabel || t("pagination_nav");
 
   const handlePrevious = () => {
     if (currentPage > 1) onPageChange(currentPage - 1);
@@ -13,7 +16,7 @@ export function PaginationComp({ currentPage = 1, totalPages = 99, onPageChange 
   };
 
   return (
-    <nav aria-label={t('pagination_nav')}>
+    <nav aria-label={ariaLabel}>
       <div className="inline-flex rounded-base shadow-xs -space-x-px" role="group">
         <button
           type="button"

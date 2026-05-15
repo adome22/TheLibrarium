@@ -93,8 +93,6 @@ export const getUserBooks = async (req, res) => {
     // Sending the response as JSON.
     res.json(response);
   } catch (error) {
-    // Logging the full error to the server console.
-    console.error("Error in getUserBooks:", error);
     // Sending a generic 500 error to the client.
     res.status(500).json({
       error: "Internal server error",
@@ -175,12 +173,9 @@ export const addUserBook = async (req, res) => {
     });
 
   } catch (error) {
-    // Logging the full error to the server console.
-    console.error("Error in addUserBook", error);
     // Sending a generic 500 error to the client.
     res.status(500).json({
       error: "Internal server error",
-      message: error.message
     })
   }
 }
@@ -216,12 +211,9 @@ export const deleteUserBook = async (req, res) => {
       isbn: isbn
     });
   } catch (error) {
-    // Logging the full error to the server console.
-    console.error("Error in deleteUserBook", error);
     // Sending a generic 500 error to the client
     res.status(500).json({
       error: "Internal server error",
-      message: error.message
     })
   }
 }

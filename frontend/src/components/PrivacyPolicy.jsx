@@ -1,167 +1,726 @@
-export const PrivacyPolicy = () => {
+import React from 'react';
+
+const PRIVACY_HTML = `
+<style>
+  /* Light mode (default) */
+  :root {
+    --pp-text-color: #333333;
+    --pp-heading-color: #000000;
+    --pp-link-color: #1a56db;
+    --pp-subtitle-color: #555555;
+    --pp-title-color: #000000;
+  }
+
+  /* Dark mode overrides – matches your html.dark selector */
+  .dark {
+    --pp-text-color: #e0e0e0;
+    --pp-heading-color: #ffffff;
+    --pp-link-color: #8ab4f8;
+    --pp-subtitle-color: #aaaaaa;
+    --pp-title-color: #ffffff;
+  }
+
+  [data-custom-class='body'],
+  [data-custom-class='body'] * {
+    background: transparent !important;
+  }
+
+  [data-custom-class='title'],
+  [data-custom-class='title'] * {
+    font-family: Arial !important;
+    font-size: 26px !important;
+    color: var(--pp-title-color) !important;
+  }
+
+  [data-custom-class='subtitle'],
+  [data-custom-class='subtitle'] * {
+    font-family: Arial !important;
+    color: var(--pp-subtitle-color) !important;
+    font-size: 14px !important;
+  }
+
+  [data-custom-class='heading_1'],
+  [data-custom-class='heading_1'] * {
+    font-family: Arial !important;
+    font-size: 19px !important;
+    color: var(--pp-heading-color) !important;
+  }
+
+  [data-custom-class='heading_2'],
+  [data-custom-class='heading_2'] * {
+    font-family: Arial !important;
+    font-size: 17px !important;
+    color: var(--pp-heading-color) !important;
+  }
+
+  [data-custom-class='body_text'],
+  [data-custom-class='body_text'] * {
+    color: var(--pp-text-color) !important;
+    font-size: 14px !important;
+    font-family: Arial !important;
+  }
+
+  [data-custom-class='link'],
+  [data-custom-class='link'] * {
+    color: var(--pp-link-color) !important;
+    font-size: 14px !important;
+    font-family: Arial !important;
+    word-break: break-word !important;
+  }
+
+  ul {
+    list-style-type: square;
+  }
+  ul > li > ul {
+    list-style-type: circle;
+  }
+  ul > li > ul > li > ul {
+    list-style-type: square;
+  }
+  ol li {
+    font-family: Arial;
+  }
+</style>
+
+<div data-custom-class="body">
+  <div>
+    <strong><span style="font-size: 26px;"><span data-custom-class="title"><h1>PRIVACY POLICY</h1></span></span></strong>
+  </div>
+  <div>
+    <span style="color: rgb(127, 127, 127);"><strong><span style="font-size: 15px;"><span data-custom-class="subtitle">Last updated May 14, 2026</span></span></strong></span>
+  </div>
+  <br><br><br>
+  <div style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span data-custom-class="body_text">
+      This Privacy Notice for Elmeri Savioja trading as The Librarium (doing business as The Librarium) ('<strong>we</strong>', '<strong>us</strong>', or '<strong>our</strong>'), describes how and why we might access, collect, store, use, and/or share ('<strong>process</strong>') your personal information when you use our services ('<strong>Services</strong>'), including when you:
+    </span></span></span>
+  </div>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px; color: rgb(89, 89, 89);">Visit our website at <span style="color: rgb(0, 58, 250);">the-librarium.vercel.app</span> or any website of ours that links to this Privacy Notice</span>
+    </li>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px;">Use The Librarium. The Librarium is a free, personal book‑cataloguing tool. Book search is open to all visitors without an account. Users who choose to register (with a username and password) can save books to their private collection. The app stores only the information needed to manage the account and the user's chosen book list. No email addresses, payment details, or location data are collected.</span>
+    </li>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px; color: rgb(89, 89, 89);">Engage with us in other related ways, including any marketing or events</span>
+    </li>
+  </ul>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span style="color: rgb(127, 127, 127);"><span data-custom-class="body_text">
+      <strong>Questions or concerns?</strong> Reading this Privacy Notice will help you understand your privacy rights and choices. We are responsible for making decisions about how your personal information is processed. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please contact us at <a href="mailto:privacy@example.com" data-custom-class="link">privacy@example.com</a>.
+    </span></span></span>
+  </div>
+  <br><br>
+  <div style="line-height: 1.5;">
+    <strong><span style="font-size: 15px;"><span data-custom-class="heading_1"><h2>SUMMARY OF KEY POINTS</h2></span></span></strong>
+  </div>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong><em>This summary provides key points from our Privacy Notice, but you can find out more details about any of these topics by clicking the link following each key point or by using our </em></strong></span></span>
+    <a data-custom-class="link" href="#toc"><span style="color: rgb(0, 58, 250); font-size: 15px;"><span data-custom-class="body_text"><strong><em>table of contents</em></strong></span></span></a>
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong><em> below to find the section you are looking for.</em></strong></span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>What personal information do we process?</strong> When you visit, use, or navigate our Services, we may process personal information depending on how you interact with us and the Services, the choices you make, and the products and features you use. Learn more about </span></span>
+    <a data-custom-class="link" href="#personalinfo"><span style="color: rgb(0, 58, 250); font-size: 15px;"><span data-custom-class="body_text">personal information you disclose to us</span></span></a><span data-custom-class="body_text">.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>Do we process any sensitive personal information?</strong> We do not process sensitive personal information.</span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>Do we collect any information from third parties?</strong> We do not collect any information from third parties.</span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>How do we process your information?</strong> We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We may also process your information for other purposes with your consent. We process your information only when we have a valid legal reason to do so. Learn more about </span></span>
+    <a data-custom-class="link" href="#infouse"><span style="color: rgb(0, 58, 250); font-size: 15px;"><span data-custom-class="body_text">how we process your information</span></span></a><span data-custom-class="body_text">.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>In what situations and with which parties do we share personal information?</strong> We may share information in specific situations and with specific third parties. Learn more about </span></span>
+    <a data-custom-class="link" href="#whoshare"><span style="color: rgb(0, 58, 250); font-size: 15px;"><span data-custom-class="body_text">when and with whom we share your personal information</span></span></a><span style="font-size: 15px;"><span data-custom-class="body_text">.</span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>How do we keep your information safe?</strong> We have adequate organisational and technical processes and procedures in place to protect your personal information. However, no electronic transmission over the internet or information storage technology can be guaranteed to be 100% secure, so we cannot promise or guarantee that hackers, cybercriminals, or other unauthorised third parties will not be able to defeat our security and improperly collect, access, steal, or modify your information. Learn more about </span></span>
+    <a data-custom-class="link" href="#infosafe"><span style="color: rgb(0, 58, 250); font-size: 15px;"><span data-custom-class="body_text">how we keep your information safe</span></span></a><span data-custom-class="body_text">.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>What are your rights?</strong> Depending on where you are located geographically, the applicable privacy law may mean you have certain rights regarding your personal information. Learn more about </span></span>
+    <a data-custom-class="link" href="#privacyrights"><span style="color: rgb(0, 58, 250); font-size: 15px;"><span data-custom-class="body_text">your privacy rights</span></span></a><span data-custom-class="body_text">.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>How do you exercise your rights?</strong> The easiest way to exercise your rights is by visiting <span style="color: rgb(0, 58, 250);"><a href="https://the-librarium.vercel.app/dashboard" data-custom-class="link">https://the-librarium.vercel.app/dashboard</a></span>, or by contacting us. We will consider and act upon any request in accordance with applicable data protection laws.</span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text">Want to learn more about what we do with any information we collect? </span></span>
+    <a data-custom-class="link" href="#toc"><span style="color: rgb(0, 58, 250); font-size: 15px;"><span data-custom-class="body_text">Review the Privacy Notice in full</span></span></a><span style="font-size: 15px;"><span data-custom-class="body_text">.</span></span>
+  </div>
+  <br><br>
+  <div id="toc" style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span style="color: rgb(127, 127, 127);"><span style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>TABLE OF CONTENTS</h2></span></strong></span></span></span>
+  </div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#infocollect"><span style="color: rgb(0, 58, 250);">1. WHAT INFORMATION DO WE COLLECT?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#infouse"><span style="color: rgb(0, 58, 250);">2. HOW DO WE PROCESS YOUR INFORMATION?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#legalbases"><span style="color: rgb(0, 58, 250);">3. WHAT LEGAL BASES DO WE RELY ON TO PROCESS YOUR PERSONAL INFORMATION?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#whoshare"><span style="color: rgb(0, 58, 250);">4. WHEN AND WITH WHOM DO WE SHARE YOUR PERSONAL INFORMATION?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#cookies"><span style="color: rgb(0, 58, 250);">5. DO WE USE COOKIES AND OTHER TRACKING TECHNOLOGIES?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#intltransfers"><span style="color: rgb(0, 58, 250);">6. IS YOUR INFORMATION TRANSFERRED INTERNATIONALLY?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#inforetain"><span style="color: rgb(0, 58, 250);">7. HOW LONG DO WE KEEP YOUR INFORMATION?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#infosafe"><span style="color: rgb(0, 58, 250);">8. HOW DO WE KEEP YOUR INFORMATION SAFE?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#infominors"><span style="color: rgb(0, 58, 250);">9. DO WE COLLECT INFORMATION FROM MINORS?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#privacyrights"><span style="color: rgb(0, 58, 250);">10. WHAT ARE YOUR PRIVACY RIGHTS?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#DNT"><span style="color: rgb(0, 58, 250);">11. CONTROLS FOR DO-NOT-TRACK FEATURES</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#uslaws"><span style="color: rgb(0, 58, 250);">12. DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#policyupdates"><span style="color: rgb(0, 58, 250);">13. DO WE MAKE UPDATES TO THIS NOTICE?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#contact"><span style="color: rgb(0, 58, 250);">14. HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</span></a></span></div>
+  <div style="line-height: 1.5;"><span style="font-size: 15px;"><a data-custom-class="link" href="#request"><span style="color: rgb(0, 58, 250);">15. HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?</span></a></span></div>
+  <br><br>
+
+  <!-- SECTION 1 -->
+  <div id="infocollect" style="line-height: 1.5;">
+    <span style="color: rgb(0, 0, 0);"><span style="font-size: 15px; color: rgb(0, 0, 0);"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>1. WHAT INFORMATION DO WE COLLECT?</h2></span></strong></span></span></span>
+    <span data-custom-class="heading_2" id="personalinfo" style="color: rgb(0, 0, 0);"><span style="font-size: 15px;"><strong><h3>Personal information you disclose to us</h3></strong></span></span>
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span data-custom-class="body_text"><strong><em>In Short:</em></strong><em> We collect personal information that you provide to us.</em></span></span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">We collect personal information that you voluntarily provide to us when you register on the Services, express an interest in obtaining information about us or our products and Services, when you participate in activities on the Services, or otherwise when you contact us.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><strong>Personal Information Provided by You.</strong> The personal information that we collect depends on the context of your interactions with us and the Services, the choices you make, and the products and features you use. The personal information we collect may include the following:</span>
+  </div>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);">usernames</span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);">passwords</span></li>
+  </ul>
+  <div id="sensitiveinfo" style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>Sensitive Information.</strong> We do not process sensitive information.</span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">All personal information that you provide to us must be true, complete, and accurate, and you must notify us of any changes to such personal information.</span>
+  </div>
+  <span data-custom-class="heading_2" style="color: rgb(0, 0, 0);"><span style="font-size: 15px;"><strong><h3>Information automatically collected</h3></strong></span></span>
+  <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span data-custom-class="body_text"><strong><em>In Short:</em></strong><em> Some information — such as your Internet Protocol (IP) address and/or browser and device characteristics — is collected automatically when you visit our Services.</em></span></span></span>
+  <br><br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">We automatically collect certain information when you visit, use, or navigate the Services. This information does not reveal your specific identity (like your name or contact information) but may include device and usage information, such as your IP address, browser and device characteristics, operating system, language preferences, referring URLs, device name, country, location, information about how and when you use our Services, and other technical information. This information is primarily needed to maintain the security and operation of our Services, and for our internal analytics and reporting purposes.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">Like many businesses, we also collect information through cookies and similar technologies.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">The information we collect includes:</span>
+  </div>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px; color: rgb(89, 89, 89);"><em>Log and Usage Data.</em> Log and usage data is service-related, diagnostic, usage, and performance information our servers automatically collect when you access or use our Services and which we record in log files. Depending on how you interact with us, this log data may include your IP address, device information, browser type, and settings and information about your activity in the Services (such as the date/time stamps associated with your usage, pages and files viewed, searches, and other actions you take such as which features you use), device event information (such as system activity, error reports (sometimes called 'crash dumps'), and hardware settings).</span>
+    </li>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px; color: rgb(89, 89, 89);"><em>Infrastructure & Cloud Provider Logs</em>. Our hosting, frontend delivery, and database providers (Render, Vercel, and Neon) automatically collect standard server‑side information when you access the Service. This may include your IP address, browser type, operating system, referring URLs, access times, and request data. These logs are used by the providers to maintain security, ensure performance, and diagnose technical issues. We do not directly control or access the raw logs from these providers, but we do receive aggregated or limited access to certain log data as necessary for our own security monitoring and rate‑limiting.</span>
+    </li>
+  </ul>
+  <br>
+
+  <!-- SECTION 2 -->
+  <div id="infouse" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>2. HOW DO WE PROCESS YOUR INFORMATION?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><strong><em>In Short:</em></strong><em> We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We process the personal information for the following purposes listed below. We may also process your information for other purposes only with your prior explicit consent.</em></span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><strong>We process your personal information for a variety of reasons, depending on how you interact with our Services, including:</strong></span>
+  </div>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px; color: rgb(89, 89, 89);"><strong>To facilitate account creation and authentication and otherwise manage user accounts.</strong> We may process your information so you can create and log in to your account, as well as keep your account in working order.</span>
+    </li>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px;"><strong>To save or protect an individual's vital interest.</strong> We may process your information when necessary to save or protect an individual's vital interest, such as to prevent harm.</span>
+    </li>
+  </ul>
+  <br>
+
+  <!-- SECTION 3 -->
+  <div id="legalbases" style="line-height: 1.5;">
+    <strong><span style="font-size: 15px;"><span data-custom-class="heading_1"><h2>3. WHAT LEGAL BASES DO WE RELY ON TO PROCESS YOUR INFORMATION?</h2></span></span></strong>
+    <em><span style="font-size: 15px;"><span data-custom-class="body_text"><strong>In Short:</strong> We only process your personal information when we believe it is necessary and we have a valid legal reason (i.e. legal basis) to do so under applicable law, like with your consent, to comply with laws, to provide you with services to enter into or fulfil our contractual obligations, to protect your rights, or to fulfil our legitimate business interests.</span></span></em>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <em><span style="font-size: 15px;"><span data-custom-class="body_text"><strong><u>If you are located in the EU or UK, this section applies to you.</u></strong></span></span></em>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text">The General Data Protection Regulation (GDPR) and UK GDPR require us to explain the valid legal bases we rely on in order to process your personal information. As such, we may rely on the following legal bases to process your personal information:</span></span>
+  </div>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>Consent.</strong> We may process your information if you have given us permission (i.e. consent) to use your personal information for a specific purpose. You can withdraw your consent at any time. Learn more about </span></span>
+      <a data-custom-class="link" href="#withdrawconsent"><span style="color: rgb(0, 58, 250); font-size: 15px;"><span data-custom-class="body_text">withdrawing your consent</span></span></a><span data-custom-class="body_text">.</span>
+    </li>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span data-custom-class="body_text"><span style="font-size: 15px;"><strong>Legal Obligations.</strong> We may process your information where we believe it is necessary for compliance with our legal obligations, such as to cooperate with a law enforcement body or regulatory agency, exercise or defend our legal rights, or disclose your information as evidence in litigation in which we are involved.</span></span>
+    </li>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span data-custom-class="body_text"><span style="font-size: 15px;"><strong>Vital Interests.</strong> We may process your information where we believe it is necessary to protect your vital interests or the vital interests of a third party, such as situations involving potential threats to the safety of any person.</span></span>
+    </li>
+  </ul>
+  <br>
+  <div style="line-height: 1.5;">
+    <span data-custom-class="body_text"><span style="font-size: 15px;"><strong><u><em>If you are located in Canada, this section applies to you.</em></u></strong></span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span data-custom-class="body_text"><span style="font-size: 15px;">We may process your information if you have given us specific permission (i.e. express consent) to use your personal information for a specific purpose, or in situations where your permission can be inferred (i.e. implied consent). You can </span></span>
+    <a data-custom-class="link" href="#withdrawconsent"><span style="color: rgb(0, 58, 250); font-size: 15px;">withdraw your consent</span></a><span data-custom-class="body_text"><span style="font-size: 15px;"> at any time.</span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span data-custom-class="body_text"><span style="font-size: 15px;">In some exceptional cases, we may be legally permitted under applicable law to process your information without your consent, including, for example:</span></span>
+  </div>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span data-custom-class="body_text"><span style="font-size: 15px;">If collection is clearly in the interests of an individual and consent cannot be obtained in a timely way</span></span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span data-custom-class="body_text"><span style="font-size: 15px;">For investigations and fraud detection and prevention</span></span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span data-custom-class="body_text"><span style="font-size: 15px;">For business transactions provided certain conditions are met</span></span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span data-custom-class="body_text"><span style="font-size: 15px;">If it is contained in a witness statement and the collection is necessary to assess, process, or settle an insurance claim</span></span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span data-custom-class="body_text"><span style="font-size: 15px;">For identifying injured, ill, or deceased persons and communicating with next of kin</span></span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span data-custom-class="body_text"><span style="font-size: 15px;">If we have reasonable grounds to believe an individual has been, is, or may be victim of financial abuse</span></span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span data-custom-class="body_text"><span style="font-size: 15px;">If it is reasonable to expect collection and use with consent would compromise the availability or the accuracy of the information and the collection is reasonable for purposes related to investigating a breach of an agreement or a contravention of the laws of Canada or a province</span></span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span data-custom-class="body_text"><span style="font-size: 15px;">If disclosure is required to comply with a subpoena, warrant, court order, or rules of the court relating to the production of records</span></span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><span data-custom-class="body_text">If it was produced by an individual in the course of their employment, business, or profession and the collection is consistent with the purposes for which the information was produced</span></span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><span data-custom-class="body_text">If the collection is solely for journalistic, artistic, or literary purposes</span></span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><span data-custom-class="body_text">If the information is publicly available and is specified by the regulations</span></span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;">We may disclose de-identified information for approved research or statistics projects, subject to ethics oversight and confidentiality commitments</span></li>
+  </ul>
+  <br>
+
+  <!-- SECTION 4 -->
+  <div id="whoshare" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>4. WHEN AND WITH WHOM DO WE SHARE YOUR PERSONAL INFORMATION?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><strong><em>In Short:</em></strong><em> We may share information in specific situations described in this section and/or with the following third parties.</em></span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>Vendors, Consultants, and Other Third-Party Service Providers.</strong> We may share your data with third-party vendors, service providers, contractors, or agents ('<strong>third parties</strong>') who perform services for us or on our behalf and require access to such information to do that work. We have contracts in place with our third parties, which are designed to help safeguard your personal information. This means that they cannot do anything with your personal information unless we have instructed them to do it. They will also not share your personal information with any organisation apart from us. They also commit to protect the data they hold on our behalf and to retain it for the period we instruct.</span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text">The third parties we may share personal information with are as follows:</span></span>
+  </div>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px; color: rgb(89, 89, 89);"><strong>Website Hosting</strong></span>
+      <div style="margin-left: 40px;"><span style="font-size: 15px; color: rgb(89, 89, 89);">Vercel</span></div>
+    </li>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px; color: rgb(89, 89, 89);"><strong>Cloud Computing Services</strong></span>
+      <div style="margin-left: 40px;"><span style="font-size: 15px; color: rgb(89, 89, 89);">Render</span></div>
+    </li>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px; color: rgb(89, 89, 89);"><strong>Functionality & Infrastructure Optimization</strong></span>
+      <div style="margin-left: 40px;"><span style="font-size: 15px; color: rgb(89, 89, 89);">Neon</span></div>
+    </li>
+  </ul>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text">We also may need to share your personal information in the following situations:</span></span>
+  </div>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;">
+      <span style="font-size: 15px;"><span data-custom-class="body_text"><strong>Business Transfers.</strong> We may share or transfer your information in connection with, or during negotiations of, any merger, sale of company assets, financing, or acquisition of all or a portion of our business to another company.</span></span>
+    </li>
+  </ul>
+  <br>
+
+  <!-- SECTION 5 -->
+  <div id="cookies" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>5. DO WE USE COOKIES AND OTHER TRACKING TECHNOLOGIES?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><strong><em>In Short:</em></strong><em> We may use cookies and other tracking technologies to collect and store your information.</em></span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">We may use cookies and similar tracking technologies (like web beacons and pixels) to gather information when you interact with our Services. Some online tracking technologies help us maintain the security of our Services and your account, prevent crashes, fix bugs, save your preferences, and assist with basic site functions.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">We also permit third parties and service providers to use online tracking technologies on our Services for analytics and advertising, including to help manage and display advertisements, to tailor advertisements to your interests, or to send abandoned shopping cart reminders (depending on your communication preferences). The third parties and service providers use their technology to provide advertising about products and services tailored to your interests which may appear either on our Services or on other websites.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text">To the extent these online tracking technologies are deemed to be a 'sale'/'sharing' (which includes targeted advertising, as defined under the applicable laws) under applicable US state laws, you can opt out of these online tracking technologies by submitting a request as described below under section </span></span>
+    <span data-custom-class="body_text"><a data-custom-class="link" href="#uslaws"><span style="color: rgb(0, 58, 250); font-size: 15px;">DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</span></a></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">Specific information about how we use such technologies and how you can refuse certain cookies is set out in our Cookie Notice.</span>
+  </div>
+  <br>
+
+  <!-- SECTION 6 -->
+  <div id="intltransfers" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>6. IS YOUR INFORMATION TRANSFERRED INTERNATIONALLY?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><strong><em>In Short:</em></strong><em> We may transfer, store, and process your information in countries other than your own.</em></span></span>
+  </div>
+  <br>
+  <div data-custom-class="body_text" style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">Our servers are located in Germany, United States, and Sweden. Regardless of your location, please be aware that your information may be transferred to, stored by, and processed by us in our facilities and in the facilities of the third parties with whom we may share your personal information (see </span>
+    <a data-custom-class="link" href="#whoshare"><span style="font-size: 15px;"><span style="color: rgb(0, 58, 250);">WHEN AND WITH WHOM DO WE SHARE YOUR PERSONAL INFORMATION?</span></span></a>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"> above), including facilities in Germany, United States, Sweden, and other countries.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">If you are a resident in the European Economic Area (EEA), United Kingdom (UK), or Switzerland, then these countries may not necessarily have data protection laws or other similar laws as comprehensive as those in your country. However, we will take all necessary measures to protect your personal information in accordance with this Privacy Notice and applicable law.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><strong>European Commission's Standard Contractual Clauses:</strong></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">We have implemented measures to protect your personal information, including by using the European Commission's Standard Contractual Clauses for transfers of personal information between our group companies and between us and our third-party providers. These clauses require all recipients to protect all personal information that they process originating from the EEA or UK in accordance with European data protection laws and regulations. Our Standard Contractual Clauses can be provided upon request. We have implemented similar appropriate safeguards with our third-party service providers and partners and further details can be provided upon request.</span>
+  </div>
+  <br>
+
+  <!-- SECTION 7 -->
+  <div id="inforetain" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>7. HOW LONG DO WE KEEP YOUR INFORMATION?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><strong><em>In Short:</em></strong><em> We keep your information for as long as necessary to fulfil the purposes outlined in this Privacy Notice unless otherwise required by law.</em></span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">We will only keep your personal information for as long as it is necessary for the purposes set out in this Privacy Notice, unless a longer retention period is required or permitted by law (such as tax, accounting, or other legal requirements). No purpose in this notice will require us keeping your personal information for longer than the period of time in which users have an account with us.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">When we have no ongoing legitimate business need to process your personal information, we will either delete or anonymise such information, or, if this is not possible (for example, because your personal information has been stored in backup archives), then we will securely store your personal information and isolate it from any further processing until deletion is possible.</span>
+  </div>
+  <br>
+
+  <!-- SECTION 8 -->
+  <div id="infosafe" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>8. HOW DO WE KEEP YOUR INFORMATION SAFE?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><strong><em>In Short:</em></strong><em> We aim to protect your personal information through a system of organisational and technical security measures.</em></span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">We have implemented appropriate and reasonable technical and organisational security measures designed to protect the security of any personal information we process. However, despite our safeguards and efforts to secure your information, no electronic transmission over the Internet or information storage technology can be guaranteed to be 100% secure, so we cannot promise or guarantee that hackers, cybercriminals, or other unauthorised third parties will not be able to defeat our security and improperly collect, access, steal, or modify your information. Although we will do our best to protect your personal information, transmission of personal information to and from our Services is at your own risk. You should only access the Services within a secure environment.</span>
+  </div>
+  <br>
+
+  <!-- SECTION 9 -->
+  <div id="infominors" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>9. DO WE COLLECT INFORMATION FROM MINORS?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><strong><em>In Short:</em></strong><em> We do not knowingly collect data from or market to minors.</em></span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">The Service is not directed to individuals under the age of 18. We do not knowingly collect personal information from anyone under 18. Some book covers and metadata available through the Service may contain mature or adult‑themed imagery. If you are under 18, you must not use the Service or may only do so with the involvement of a parent or guardian. If we learn that a minor has provided us with personal data, we will delete it promptly. Parents and guardians who believe their child has submitted personal information may contact us at privacy@example.com to request its removal.</span>
+  </div>
+  <br>
+
+  <!-- SECTION 10 -->
+  <div id="privacyrights" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>10. WHAT ARE YOUR PRIVACY RIGHTS?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><strong><em>In Short:</em></strong><em> Depending on your state of residence in the US or in some regions, such as the European Economic Area (EEA), United Kingdom (UK), Switzerland, and Canada, you have rights that allow you greater access to and control over your personal information. You may review, change, or terminate your account at any time, depending on your country, province, or state of residence.</em></span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">In some regions (like the EEA, UK, Switzerland, and Canada), you have certain rights under applicable data protection laws. These may include the right (i) to request access and obtain a copy of your personal information, (ii) to request rectification or erasure; (iii) to restrict the processing of your personal information; (iv) if applicable, to data portability; and (v) not to be subject to automated decision-making. If a decision that produces legal or similarly significant effects is made solely by automated means, we will inform you, explain the main factors, and offer a simple way to request human review. In certain circumstances, you may also have the right to object to the processing of your personal information. You can make such a request by contacting us by using the contact details provided in the section </span>
+    <a data-custom-class="link" href="#contact"><span style="font-size: 15px; color: rgb(0, 58, 250);">HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</span></a>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"> below.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">We will consider and act upon any request in accordance with applicable data protection laws.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">If you are located in the EEA or UK and you believe we are unlawfully processing your personal information, you also have the right to complain to your </span>
+    <a data-custom-class="link" href="https://ec.europa.eu/justice/data-protection/bodies/authorities/index_en.htm" target="_blank" rel="noopener noreferrer"><span style="font-size: 15px; color: rgb(0, 58, 250);">Member State data protection authority</span></a>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"> or </span>
+    <a data-custom-class="link" href="https://ico.org.uk/make-a-complaint/data-protection-complaints/data-protection-complaints/" target="_blank" rel="noopener noreferrer"><span style="font-size: 15px; color: rgb(0, 58, 250);">UK data protection authority</span></a>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">If you are located in Switzerland, you may contact the </span>
+    <a data-custom-class="link" href="https://www.edoeb.admin.ch/edoeb/en/home.html" target="_blank" rel="noopener noreferrer"><span style="font-size: 15px; color: rgb(0, 58, 250);">Federal Data Protection and Information Commissioner</span></a>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">.</span>
+  </div>
+  <br>
+  <div id="withdrawconsent" style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><strong><u>Withdrawing your consent:</u></strong> If we are relying on your consent to process your personal information, which may be express and/or implied consent depending on the applicable law, you have the right to withdraw your consent at any time. You can withdraw your consent at any time by contacting us by using the contact details provided in the section </span>
+    <a data-custom-class="link" href="#contact"><span style="font-size: 15px; color: rgb(0, 58, 250);">HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</span></a>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"> below.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text">However, please note that this will not affect the lawfulness of the processing before its withdrawal nor, when applicable law allows, will it affect the processing of your personal information conducted in reliance on lawful processing grounds other than consent.</span></span>
+  </div>
+  <span data-custom-class="heading_2"><strong><h3>Account Information</h3></strong></span>
+  <span data-custom-class="body_text"><span style="font-size: 15px;">If you would at any time like to review or change the information in your account or terminate your account, you can:</span></span>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span data-custom-class="body_text"><span style="font-size: 15px;">Log in to your account settings and update your user account.</span></span></li>
+  </ul>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text">Upon your request to terminate your account, we will deactivate or delete your account and information from our active databases. However, we may retain some information in our files to prevent fraud, troubleshoot problems, assist with any investigations, enforce our legal terms and/or comply with applicable legal requirements.</span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><strong><u>Cookies and similar technologies:</u></strong> Most Web browsers are set to accept cookies by default. If you prefer, you can usually choose to set your browser to remove cookies and to reject cookies. If you choose to remove cookies or reject cookies, this could affect certain features or services of our Services.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span data-custom-class="body_text"><span style="font-size: 15px;">If you have questions or comments about your privacy rights, you may email us at <a href="mailto:privacy@example.com" data-custom-class="link">privacy@example.com</a>.</span></span>
+  </div>
+  <br>
+
+  <!-- SECTION 11 -->
+  <div id="DNT" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>11. CONTROLS FOR DO-NOT-TRACK FEATURES</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">Most web browsers and some mobile operating systems and mobile applications include a Do-Not-Track ('DNT') feature or setting you can activate to signal your privacy preference not to have data about your online browsing activities monitored and collected. At this stage, no uniform technology standard for recognising and implementing DNT signals has been finalised. As such, we do not currently respond to DNT browser signals or any other mechanism that automatically communicates your choice not to be tracked online. If a standard for online tracking is adopted that we must follow in the future, we will inform you about that practice in a revised version of this Privacy Notice.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><span data-custom-class="body_text">California law requires us to let you know how we respond to web browser DNT signals. Because there currently is not an industry or legal standard for recognising or honouring DNT signals, we do not respond to them at this time.</span></span>
+  </div>
+  <br>
+
+  <!-- SECTION 12 -->
+  <div id="uslaws" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>12. DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><strong><em>In Short:</em></strong><em> If you are a resident of California, Colorado, Connecticut, Delaware, Florida, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island, Tennessee, Texas, Utah, or Virginia, you may have the right to request access to and receive details about the personal information we maintain about you and how we have processed it, correct inaccuracies, get a copy of, or delete your personal information. You may also have the right to withdraw your consent to our processing of your personal information. These rights may be limited in some circumstances by applicable law. More information is provided below.</em></span></span>
+  </div>
+
+  <br>
+  <strong><span style="font-size: 15px;"><span data-custom-class="heading_2"><h3>Categories of Personal Information We Collect</h3></span></span></strong>
+  <span style="font-size: 15px; color: rgb(89, 89, 89);">The table below shows the categories of personal information we have collected in the past twelve (12) months. For a comprehensive inventory of all personal information we process, please refer to the section </span>
+  <a data-custom-class="link" href="#infocollect"><span style="font-size: 15px; color: rgb(0, 58, 250);">WHAT INFORMATION DO WE COLLECT?</span></a>
+  <br><br>
+
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th style="border: 1px solid black; text-align: left; padding: 8px;"><span style="font-size: 15px;"><strong>Category</strong></span></th>
+        <th style="border: 1px solid black; text-align: left; padding: 8px;"><span style="font-size: 15px;"><strong>Examples</strong></span></th>
+        <th style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;"><strong>Collected</strong></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">A. Identifiers</span></td>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">Contact details, such as real name, alias, postal address, telephone or mobile contact number, unique personal identifier, online identifier, Internet Protocol address, email address, and account name</span></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">YES</span></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">B. Personal information as defined in the California Customer Records statute</span></td>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">Name, contact information, education, employment, employment history, and financial information</span></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">NO</span></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">C. Protected classification characteristics under state or federal law</span></td>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">Gender, age, date of birth, race and ethnicity, national origin, marital status, and other demographic data</span></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">NO</span></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">D. Commercial information</span></td>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">Transaction information, purchase history, financial details, and payment information</span></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">NO</span></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">E. Biometric information</span></td>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">Fingerprints and voiceprints</span></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">NO</span></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">F. Internet or other similar network activity</span></td>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">Browsing history, search history, online behaviour, interest data, and interactions with our and other websites, applications, systems, and advertisements</span></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">YES</span></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">G. Geolocation data</span></td>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">Device location</span></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">YES</span></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">H. Audio, electronic, sensory, or similar information</span></td>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">Images and audio, video or call recordings created in connection with our business activities</span></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">NO</span></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">I. Professional or employment-related information</span></td>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">Business contact details, job title, work history, and professional qualifications</span></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">NO</span></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">J. Education Information</span></td>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">Student records and directory information</span></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">NO</span></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">K. Inferences drawn from collected personal information</span></td>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">Inferences drawn to create a profile about an individual's preferences and characteristics</span></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">NO</span></td>
+      </tr>
+      <tr>
+        <td style="border: 1px solid black; padding: 8px;"><span style="font-size: 15px;">L. Sensitive personal Information</span></td>
+        <td style="border: 1px solid black; padding: 8px;"></td>
+        <td style="border: 1px solid black; text-align: center; padding: 8px;"><span style="font-size: 15px;">NO</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <br>
+
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;">We will use and retain the collected personal information as needed to provide the Services or for:</span>
+  </div>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;">Category A - Usernames are retained for as long as the user's account is active. IP addresses collected in server‑side security logs are automatically deleted after 30 days.</span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;">Category F - Server logs that record internet activity information (such as IP addresses and pages visited) are automatically deleted after 30 days.</span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;">Category G - Approximate location derived from IP addresses is stored in server logs and deleted after 30 days.</span></li>
+  </ul>
+
+  <br>
+  <strong><span style="font-size: 15px;"><span data-custom-class="heading_2"><h3>Sources of Personal Information</h3></span></span></strong>
+  <span style="font-size: 15px;">Learn more about the sources of personal information we collect in </span>
+  <a data-custom-class="link" href="#infocollect"><span style="font-size: 15px; color: rgb(0, 58, 250);">WHAT INFORMATION DO WE COLLECT?</span></a>
+  <br><br>
+
+  <strong><span style="font-size: 15px;"><span data-custom-class="heading_2"><h3>How We Use and Share Personal Information</h3></span></span></strong>
+  <span style="font-size: 15px;">Learn more about how we use your personal information in the section, </span>
+  <a data-custom-class="link" href="#infouse"><span style="font-size: 15px; color: rgb(0, 58, 250);">HOW DO WE PROCESS YOUR INFORMATION?</span></a>
+  <br><br>
+
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><strong>Will your information be shared with anyone else?</strong></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">We may disclose your personal information with our service providers pursuant to a written contract between us and each service provider. Learn more about how we disclose personal information to in the section, </span>
+    <a data-custom-class="link" href="#whoshare"><span style="font-size: 15px; color: rgb(0, 58, 250);">WHEN AND WITH WHOM DO WE SHARE YOUR PERSONAL INFORMATION?</span></a>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">We may use your personal information for our own business purposes, such as for undertaking internal research for technological development and demonstration. This is not considered to be 'selling' of your personal information.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;">We have not sold or shared any personal information to third parties for a business or commercial purpose in the preceding twelve (12) months.</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;">We have disclosed the following categories of personal information to third parties for a business or commercial purpose in the preceding twelve (12) months:</span>
+  </div>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;">Category A. Identifiers</span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;">Category F. Internet or other electronic network activity information</span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;">Category G. Geolocation data</span></li>
+  </ul>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;">The categories of third parties to whom we disclosed personal information for a business or commercial purpose can be found under </span>
+    <a data-custom-class="link" href="#whoshare"><span style="font-size: 15px; color: rgb(0, 58, 250);">WHEN AND WITH WHOM DO WE SHARE YOUR PERSONAL INFORMATION?</span></a>
+  </div>
+  <br>
+
+  <strong><span style="font-size: 15px;"><span data-custom-class="heading_2"><h3>Your Rights</h3></span></span></strong>
+  <span style="font-size: 15px;">You have rights under certain US state data protection laws. However, these rights are not absolute, and in certain cases, we may decline your request as permitted by law. These rights include:</span>
+  <ul>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><strong>Right to know</strong> whether or not we are processing your personal data</span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><strong>Right to access</strong> your personal data</span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><strong>Right to correct</strong> inaccuracies in your personal data</span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><strong>Right to request</strong> the deletion of your personal data</span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><strong>Right to obtain a copy</strong> of the personal data you previously shared with us</span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><strong>Right to non-discrimination</strong> for exercising your rights</span></li>
+    <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><strong>Right to opt out</strong> of the processing of your personal data if it is used for targeted advertising (or sharing as defined under California's privacy law), the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects ('profiling')</span></li>
+  </ul>
+  <br>
+
+  <strong><span style="font-size: 15px;"><span data-custom-class="heading_2"><h3>How to Exercise Your Rights</h3></span></span></strong>
+  <span style="font-size: 15px; color: rgb(89, 89, 89);">To exercise these rights, you can contact us by visiting <span style="color: rgb(0, 58, 250);"><a href="https://the-librarium.vercel.app/dashboard" data-custom-class="link">https://the-librarium.vercel.app/dashboard</a></span>, by emailing us at <a href="mailto:privacy@example.com" data-custom-class="link">privacy@example.com</a>, or by referring to the contact details at the bottom of this document.</span>
+  <br><br>
+
+  <strong><span style="font-size: 15px;"><span data-custom-class="heading_2"><h3>Request Verification</h3></span></span></strong>
+  <span style="font-size: 15px;">Upon receiving your request, we will need to verify your identity to determine you are the same person about whom we have the information in our system. We will only use personal information provided in your request to verify your identity or authority to make the request. However, if we cannot verify your identity from the information already maintained by us, we may request that you provide additional information for the purposes of verifying your identity and for security or fraud-prevention purposes.</span>
+  <br><br>
+
+  <strong><span style="font-size: 15px;"><span data-custom-class="heading_2"><h3>Appeals</h3></span></span></strong>
+  <span style="font-size: 15px;">Under certain US state data protection laws, if we decline to take action regarding your request, you may appeal our decision by emailing us at <a href="mailto:privacy@example.com" data-custom-class="link">privacy@example.com</a>. We will inform you in writing of any action taken or not taken in response to the appeal, including a written explanation of the reasons for the decisions. If your appeal is denied, you may submit a complaint to your state attorney general.</span>
+  <br><br>
+
+  <strong><span style="font-size: 15px;"><span data-custom-class="heading_2"><h3>California 'Shine The Light' Law</h3></span></span></strong>
+  <span style="font-size: 15px;">California Civil Code Section 1798.83, also known as the 'Shine The Light' law, permits our users who are California residents to request and obtain from us, once a year and free of charge, information about categories of personal information (if any) we disclosed to third parties for direct marketing purposes and the names and addresses of all third parties with which we shared personal information in the immediately preceding calendar year. If you are a California resident and would like to make such a request, please submit your request in writing to us by using the contact details provided in the section </span>
+  <a data-custom-class="link" href="#contact"><span style="font-size: 15px; color: rgb(0, 58, 250);">HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</span></a>
+  <br><br>
+
+  <!-- SECTION 13 -->
+  <div id="policyupdates" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>13. DO WE MAKE UPDATES TO THIS NOTICE?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><em><strong>In Short:</strong> Yes, we will update this notice as necessary to stay compliant with relevant laws.</em></span></span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">We may update this Privacy Notice from time to time. The updated version will be indicated by an updated 'Revised' date at the top of this Privacy Notice. If we make material changes to this Privacy Notice, we may notify you either by prominently posting a notice of such changes or by directly sending you a notification. We encourage you to review this Privacy Notice frequently to be informed of how we are protecting your information.</span>
+  </div>
+  <br>
+
+  <!-- SECTION 14 -->
+  <div id="contact" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>14. HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">If you have questions or comments about this notice, you may email us at <a href="mailto:privacy@example.com" data-custom-class="link">privacy@example.com</a> or contact us by post at:</span>
+  </div>
+  <br>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;"><strong>Elmeri Savioja trading as The Librarium</strong></span>
+  </div>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;">Esimerkkiosoite</span>
+  </div>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;">Helsinki, Uusimaa 00100</span>
+  </div>
+  <div style="line-height: 1.5;">
+    <span style="font-size: 15px;">Finland</span>
+  </div>
+  <br>
+
+  <!-- SECTION 15 -->
+  <div id="request" style="line-height: 1.5;">
+    <span style="color: rgb(127, 127, 127);"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span id="control" style="color: rgb(0, 0, 0);"><strong><span data-custom-class="heading_1"><h2>15. HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?</h2></span></strong></span></span></span>
+    <span style="font-size: 15px; color: rgb(89, 89, 89);">Based on the applicable laws of your country or state of residence in the US, you may have the right to request access to the personal information we collect from you, details about how we have processed it, correct inaccuracies, or delete your personal information. You may also have the right to withdraw your consent to our processing of your personal information. These rights may be limited in some circumstances by applicable law. To request to review, update, or delete your personal information, please visit: <span style="color: rgb(0, 58, 250);"><a href="https://the-librarium.vercel.app/dashboard" data-custom-class="link">https://the-librarium.vercel.app/dashboard</a></span>.</span>
+  </div>
+</div>
+`;
+
+const PrivacyPolicy= () => {
   return (
-    <>
-      <h1>Privacy Policy</h1>
-      <p><strong>Last updated:</strong> February 24, 2026</p>
-
-      <div className="note">
-        <strong>Important:</strong> This is a privacy policy for a temporary school project application. The service will be shut down after the project concludes, at which point all user data will be permanently deleted.
+    <div className="privacy-policy-container max-w-4xl mx-auto px-4 py-8">
+      <div dangerouslySetInnerHTML={{ __html: PRIVACY_HTML }} />
+      <br />
+      <div className="text-sm text-gray-500">
+        This Privacy Policy was created using Termly's{' '}
+        <a
+          href="https://termly.io/products/privacy-policy-generator/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-blue-600 underline"
+        >
+          Privacy Policy Generator
+        </a>
       </div>
-
-      <p>
-        This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
-      </p>
-      <p>
-        We use Your Personal Data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.
-      </p>
-
-      <h2>Interpretation and Definitions</h2>
-      <h3>Interpretation</h3>
-      <p>The words whose initial letters are capitalized have meanings defined under the following conditions.</p>
-
-      <h3>Definitions</h3>
-      <ul>
-        <li><p><strong>Account</strong> means a unique account created for You to access our Service.</p></li>
-        <li><p><strong>Application</strong> (referred to as “TheLibrarium” or the “Service”) is the software program provided by the Company.</p></li>
-        <li><p><strong>Company</strong> (referred to as either “the Company”, “We”, “Us” or “Our”) refers to the developer of TheLibrarium, a school project based in Finland.</p></li>
-        <li><p><strong>Country</strong> refers to: <strong>Finland</strong></p></li>
-        <li><p><strong>Device</strong> means any device that can access the Service (e.g., computer, smartphone, tablet).</p></li>
-        <li><p><strong>Personal Data</strong> is any information that relates to an identified or identifiable individual.</p></li>
-        <li><p><strong>Service Provider</strong> means any third party that processes data on behalf of the Company (e.g., hosting and database providers).</p></li>
-        <li><p><strong>Usage Data</strong> refers to data collected automatically, such as IP addresses, browser type, or access times.</p></li>
-        <li><p><strong>You</strong> means the individual accessing or using the Service.</p></li>
-      </ul>
-
-      <h2>Collecting and Using Your Personal Data</h2>
-
-      <h3>Types of Data Collected</h3>
-
-      <h4>Personal Data You Provide (Registration and Usage)</h4>
-      <p>When You register for an account and use the Service, We ask You to provide the following information:</p>
-      <ul>
-        <li><strong>Username</strong> – chosen by You during registration. It may be a pseudonym.</li>
-        <li><strong>Password</strong> – securely hashed using <strong>bcryptjs with a salt factor of 12</strong>. We never store plain-text passwords.</li>
-        <li><strong>Account creation date</strong> – automatically recorded at registration.</li>
-        <li><strong>Your personal book collection</strong> – You may add books from our main catalogue to your own collection. Each book is linked to your account using a randomly generated <strong>UUID</strong> (Universally Unique Identifier) to ensure that only you can view and manage your collection.</li>
-      </ul>
-      <p>We do <strong>not</strong> collect your real name, email address, home address, phone number, or payment information.</p>
-
-      <h4>Usage Data (Automatically Collected by Hosting Providers)</h4>
-      <p>When You access the Service, our hosting providers (Vercel and Render) automatically collect certain technical information as part of their normal operations. This may include:</p>
-      <ul>
-        <li>Your Device's Internet Protocol address (IP address)</li>
-        <li>Browser type and version</li>
-        <li>The pages of our Service that You visit</li>
-        <li>Time and date of Your visit, time spent on pages</li>
-        <li>Unique device identifiers and other diagnostic data</li>
-      </ul>
-      <p>
-        This data is collected by Vercel and Render for their own purposes (security, network optimization, debugging) and is not directly accessible by Us unless We specifically enable logging features (which We have not). For more details, refer to the “Third-Party Service Providers” section below.
-      </p>
-
-      <h3>Use of Your Personal Data</h3>
-      <p>The Company uses the collected data for the following purposes:</p>
-      <ul>
-        <li><strong>To provide and maintain our Service</strong> – authenticating You, displaying Your book collection, and ensuring the application functions correctly.</li>
-        <li><strong>To manage Your Account</strong> – maintaining Your registration and preferences.</li>
-        <li><strong>To improve the Service</strong> – analyzing how users interact with the app (e.g., which books are popular) to guide future development.</li>
-        <li><strong>For security</strong> – protecting against unauthorized access and ensuring data integrity.</li>
-        <li><strong>To contact You</strong> – if necessary, using the contact information You provide (currently only via the support email listed below).</li>
-      </ul>
-
-      <h3>Retention of Your Personal Data</h3>
-      <p>The Company will retain Your Personal Data only for as long as necessary for the purposes set out in this Privacy Policy. Because this is a temporary school project, the following applies:</p>
-      <ul>
-        <li><strong>Active Accounts:</strong> Your username, hashed password, creation date, and book collection are kept while Your account is active.</li>
-        <li><strong>Project Closure:</strong> The Service is scheduled to be shut down after the project ends (expected by [insert date if known, e.g., “June 2026”] or upon completion of the academic requirement). At that time, the entire database will be securely deleted. No data will be retained beyond shutdown.</li>
-        <li><strong>Server Logs:</strong> IP addresses and other technical logs collected by Vercel and Render are retained according to their own policies (typically up to 30 days) and are not accessible to Us.</li>
-      </ul>
-      <p>
-        If You delete Your account before project closure, Your Personal Data (username, hashed password, creation date, and book collection) will be removed from the live database. Residual copies may remain in backups for a short period but will not be restored or used.
-      </p>
-
-      <h3>Transfer of Your Personal Data</h3>
-      <p>
-        Your information is processed in Finland and, through our hosting providers, may be transferred to servers located in other countries (e.g., Vercel and Render may use infrastructure in the United States or Europe). Where such transfers occur, we rely on appropriate safeguards, such as the European Commission’s adequacy decisions or Standard Contractual Clauses, to ensure your data is protected.
-      </p>
-      <p>By using the Service, You consent to this transfer, storage, and processing.</p>
-
-      <h3>Delete Your Personal Data</h3>
-      <p>You have the right to delete Your Personal Data. You can do this by:</p>
-      <ul>
-        <li>Using any account deletion feature provided within the Service (if implemented).</li>
-        <li>Contacting Us directly via email (see “Contact Us” below) and requesting account deletion.</li>
-      </ul>
-      <p>
-        Upon receiving such a request, We will remove Your username, hashed password, creation date, and associated book collection from our active systems within a reasonable timeframe (usually within 7 days).
-      </p>
-
-      <h3>Disclosure of Your Personal Data</h3>
-      <p>The Company does not sell, trade, or rent Your Personal Data. We may disclose information in the following limited circumstances:</p>
-      <ul>
-        <li><strong>Legal Requirements:</strong> If required by law or in response to valid requests by public authorities (e.g., a court order).</li>
-        <li><strong>Protection of Rights:</strong> To protect the rights, property, or safety of the Company, our users, or the public.</li>
-        <li><strong>With Service Providers:</strong> As necessary for them to provide services to us (e.g., hosting, database). These providers are contractually bound to protect Your data.</li>
-      </ul>
-
-      <h3>Security of Your Personal Data</h3>
-      <p>The security of Your Personal Data is important to Us. We implement the following measures:</p>
-      <ul>
-        <li>Passwords are hashed using bcryptjs with a salt factor of 12.</li>
-        <li>All communication with the Service is encrypted via HTTPS.</li>
-        <li>Database access is restricted and credentials are stored securely.</li>
-      </ul>
-      <p>
-        <strong>Note on authentication tokens:</strong> After login, a JWT (JSON Web Token) is stored in your browser’s <code>localStorage</code> to maintain your session. This token expires after 15 minutes. Storing tokens in <code>localStorage</code> can be vulnerable to XSS (cross-site scripting) attacks. We acknowledge this limitation and plan to replace it with more secure <code>httpOnly</code> cookies in any future production version. For this school project, we advise you to use the Service only in a trusted environment and log out after each session.
-      </p>
-      <p>
-        Please remember that no method of transmission over the Internet or electronic storage is 100% secure. While we strive to protect Your Personal Data, we cannot guarantee absolute security.
-      </p>
-
-      <h2>Third-Party Service Providers</h2>
-      <p>We rely on the following third-party services to operate TheLibrarium. Their own privacy policies apply to the data they process on our behalf:</p>
-      <ul>
-        <li>
-          <strong>Vercel (Hosting Provider):</strong> Vercel hosts the frontend and serverless functions. By default, Vercel collects standard web logs and device information (IP addresses, browser types, access timestamps) to operate their network and ensure security. We have not enabled any Vercel analytics tools. See <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel's Privacy Policy</a>.
-        </li>
-        <li>
-          <strong>Render (Hosting Provider):</strong> Render hosts the backend application. Render automatically collects IP addresses and usage data for debugging and improving their platform. We have not enabled any additional logging. See <a href="https://render.com/privacy" target="_blank" rel="noopener noreferrer">Render's Privacy Policy</a>.
-        </li>
-        <li>
-          <strong>Neon (PostgreSQL Database):</strong> Neon provides the database that stores your username, password hash, creation date, and book collection. Neon acts as a data processor and stores this data securely. They collect server logs (IP addresses, access times) for troubleshooting and performance analysis. See <a href="https://neon.tech/privacy-policy" target="_blank" rel="noopener noreferrer">Neon's Privacy Policy</a>.
-        </li>
-      </ul>
-
-      <h2>Children's Privacy</h2>
-      <p>
-        Our Service does not address anyone under the age of 16. We do not knowingly collect personally identifiable information from anyone under 16. If You are a parent or guardian and believe Your child has provided Us with Personal Data, please contact Us so we can remove it.
-      </p>
-
-      <h2>Links to Other Websites</h2>
-      <p>
-        Our Service may contain links to other websites. We are not responsible for the privacy practices or content of those sites. We encourage You to review their privacy policies.
-      </p>
-
-      <h2>Changes to this Privacy Policy</h2>
-      <p>
-        We may update this Privacy Policy. If changes are made, the “Last updated” date at the top will be revised. For significant changes, we will notify You via a notice on the Service.
-      </p>
-      <p>
-        Since this is a temporary project, the policy will remain in effect until the Service is shut down, at which point all data will be deleted.
-      </p>
-
-      <h2>Contact Us</h2>
-      <p>If you have any questions about this Privacy Policy or wish to exercise your data rights (e.g., deletion, access), please contact us:</p>
-      <ul>
-        <li>
-          By email: <strong>your-email@example.com</strong>
-        </li>
-      </ul>
-
-      <hr />
-      <p style={{ fontSize: '0.9em', color: '#555' }}>
-        This Privacy Policy was prepared for TheLibrarium, a school project, and accurately reflects the data practices described by the developer. It is based on a template but has been customized to match the actual implementation.
-      </p>
-    </>
+    </div>
   );
 };
+
+export default PrivacyPolicy;

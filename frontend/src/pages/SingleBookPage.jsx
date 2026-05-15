@@ -130,7 +130,7 @@ const SingleBookPage = () => {
     <div className="min-h-screen bg-white dark:bg-black">
       <Header />
 
-      <div className="container mx-auto sm:w-lg ">
+      <main className="container mx-auto sm:w-lg ">
         <div className="py-10">
           <button
             onClick={() => navigate(-1)}
@@ -141,7 +141,7 @@ const SingleBookPage = () => {
         </div>
 
 
-        <div className="mb-10">
+        <div className="mb-10" data-testid="book-content">
           <SingleBookComponent
             book={book}
             onAddBook={handleAddBook}
@@ -153,7 +153,7 @@ const SingleBookPage = () => {
             isLoggedIn={isLoggedIn}
           />
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

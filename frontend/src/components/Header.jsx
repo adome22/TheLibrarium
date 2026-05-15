@@ -10,7 +10,7 @@ import "@theme-toggles/react/styles/classic.css";
 const Header = () => {
   const { isLoggedIn, loading } = useAuth();
   const { t } = useTranslation();
-  const { theme, setTheme} = useTheme();
+  const { theme, setTheme } = useTheme();
 
   if (loading) {
     return (
@@ -24,34 +24,32 @@ const Header = () => {
     <header className="border-b text-black dark:text-white bg-white dark:bg-black border-black dark:border-white">
       <div className="p-4">
         <div className="flex items-center justify-between">
-          <Link to="/">
-            <div className="flex items-center gap-5">
-              <img className="size-10" src="../files/favicon-v2-modern.svg" />
-              <div className="text-3xl font-bold hidden sm:block">TheLibrarium.</div>
-            </div>
+          <Link to="/" className="flex items-center gap-5" aria-label={t('home')}>
+            <img className="size-10" src="../files/favicon-v2-modern.svg" alt="" aria-hidden="true" />
+            <div className="text-3xl font-bold hidden sm:block">TheLibrarium.</div>
           </Link>
 
           <div className="flex items-center justify-center gap-4">
-              <a
-                onClick={() => {
-                  setTheme(theme === "light" ? "dark" : "light");
-                }}
-                className="block p-2 transition-colors"
-              >
-                <Classic className="flex rounded-full p-2 " />
-              </a>
-              <LanguageSwitcher />
+
+            <Classic
+              onClick={() => {
+                setTheme(theme === "light" ? "dark" : "light");
+              }}
+              className="flex rounded-full p-2 "
+            />
+
+            <LanguageSwitcher />
             <div className="flex gap-2">
               {isLoggedIn ? (
                 <UserDropdown />
               ) : (
                 <div className="flex gap-2">
                   <Link to="/sign-in" className="font-bold px-4 py-2 rounded-lg border text-black border-black dark:text-white dark:border-white hover:bg-gray-200 dark:hover:bg-gray-600">
-                       {t('signIn')}
+                    {t('signIn')}
                   </Link>
                   <Link to="/sign-up" className="font-bold px-4 py-2 rounded-lg border text-black border-black dark:text-white dark:border-white hover:bg-gray-200 dark:hover:bg-gray-600">
                     {t('signUp')}
-                  </Link> 
+                  </Link>
                 </div>
               )}
             </div>

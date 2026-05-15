@@ -21,11 +21,8 @@ export const getBooks = async (req, res) => {
     const queryParams = [];
 
     // if q is provided
-    if (q) {
+    if (q && q.length > 100) {
       // Pushing matching columns to search conditions array. 
-      // ILIKE is for case-insensitive matching.
-      // LIKE is sufficient enough for numbers, since there is no casing.
-      // ::TEXT changes the number to text to allow LIKE search on numbers.
       // PostgreSQL's full-text search via search_vector and plainto_tsquery, for more advanced matching
       searchConditions.push(`
         (book_title ILIKE $1 OR
@@ -65,7 +62,6 @@ export const getBooks = async (req, res) => {
     `;
 
     // Combining search parameters with limit and offset
-    // Using the spread operator to keep things cleaner.
     // The spread operator expands the queryParams array into it's individual elements.
     const booksParams = [...queryParams, limit, offset];
     // Using the booksQuery and booksParams to query from the database.
@@ -82,12 +78,9 @@ export const getBooks = async (req, res) => {
     // Sending the response as JSON.
     res.json(response);
   } catch (error) {
-    // Logging the full error to the server console.
-    console.error("Error fetching books:", error);
     // Sending a generic 500 error to the client.
     res.status(500).json({
-      error: "Internal server error",
-      message: error.message,
+      error: "Internal server error"
     });
   }
 };
@@ -122,12 +115,9 @@ export const getBookByISBN = async (req, res) => {
     // Sending the first row as JSON response (only one needed, since ISBN is unique).
     res.json(result.rows[0]);
   } catch (error) {
-    // Logging the full error to the server console.
-    console.error("Error fetching book:", error);
     // Sending a generic 500 error to the client.
     res.status(500).json({
-        error: "Internal server error",
-        message: error.message,
+        error: "Internal server error"
     })
   }
 };

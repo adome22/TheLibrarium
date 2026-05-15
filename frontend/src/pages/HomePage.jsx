@@ -8,9 +8,9 @@ const HomePage = () => {
     <div className="min-h-screen min-w-screen">
       <Header />
       
-      <div className="flex items-center justify-center relative z-10 p-5 text-black dark:text-white bg-white dark:bg-black border-black dark:border-white ">
+      <main className="flex items-center justify-center relative z-10 p-5 text-black dark:text-white bg-white dark:bg-black border-black dark:border-white ">
         <BookList />
-      </div>
+      </main>
       <Footer />
     </div>
   );

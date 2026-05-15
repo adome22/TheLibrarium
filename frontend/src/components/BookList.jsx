@@ -63,6 +63,7 @@ const BookList = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold mb-6 mx-5">{t('bookList_heading')}</h1>
       <div className="flex mx-5 flex-col sm:flex-row items-center justify-between mb-8 gap-5">
         <SearchBar onSearch={handleSearch} isLoading={loading} />
       </div>
@@ -72,18 +73,19 @@ const BookList = () => {
             currentPage={currentPage}
             totalPages={pagination.total_pages}
             onPageChange={handlePageChange}
+            ariaLabel={t('pagination_nav_top')}
           />
         </div>
         )}
 
       {error && (
-        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+        <div role="alert" className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
           {t('errorLabel')} {error}
         </div>
       )}
 
       {pagination && (
-        <div className="ml-6 text-gray-600 dark:text-gray-400">
+        <div aria-live="polite" className="ml-6 text-gray-600 dark:text-gray-400">
           {searchTerm
             ? t('bookList_showingInfoWithSearch', {
               start: (pagination.current_page - 1) * pagination.limit + 1,
@@ -135,6 +137,7 @@ const BookList = () => {
             currentPage={currentPage}
             totalPages={pagination.total_pages}
             onPageChange={handlePageChange}
+            ariaLabel={t('pagination_nav_bottom')}
           />
         </div>
       )}

@@ -7,9 +7,9 @@ const SignInPage = () => {
   return (
       <div className="min-h-screen min-w-screen">
         <Header />
-        <div className="flex flex-col h-screen justify-center items-center">
+        <main className="flex flex-col h-screen justify-center items-center">
           <SignInComponent />
-        </div>
+        </main>
         <Footer />
       </div>
   );

@@ -119,7 +119,6 @@ export const login = async (req, res) => {
             user: userWithoutPassword
         });
     } catch (error) {
-        console.error("Login error", error);
         res.status(500).json({ error: "Internal server error" });
     }
 };
@@ -153,7 +152,6 @@ export const getProfile = async (req, res) => {
         // Send result back as json
         res.json(userResult.rows[0]);
     } catch (error) {
-        console.error("Profile error", error);
         res.status(500).json({ error: "Internal server error" });
     }
 };

@@ -23,7 +23,6 @@ export const authenticateToken = (req, res, next) => {
       next();
     })
   } catch (error) {
-    console.error("Authentication error:", error);
     return res.status(500).json({ error: 'Internal authentication error' });
   }
 }

@@ -58,7 +58,7 @@ const SearchBar = ({ onSearch, isLoading = false }) => {
           <button
             type="submit"
             disabled={isLoading}
-            className="absolute end-1.5 bottom-1.5 text-black dark:text-white bg-white dark:bg-black border-black dark:border-white hover:bg-gray-800 box-border border shadow-xs font-medium leading-5 rounded text-xs px-3 py-1.5 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+            className="absolute end-1.5 bottom-1.5 text-black dark:text-white bg-white dark:bg-black border-black dark:border-white hover:bg-gray-800 box-border border shadow-xs font-medium leading-5 rounded text-xs px-3 py-1.5 focus-visible:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? t('searchBar_searchingButton') : t('searchBar_searchButton')}
           </button>

@@ -64,7 +64,7 @@ const SignUpComponent = () => {
 
   return (
     <div className="max-w-md mx-auto mt-8 p-6 border text-black dark:text-white bg-white dark:bg-black border-black dark:border-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold mb-6">{t('signUp_title')}</h2>
+      <h1 className="text-2xl font-bold mb-6">{t('signUp_title')}</h1>
 
       {error && (
         <div className="mb-4 p-3 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-200 rounded">

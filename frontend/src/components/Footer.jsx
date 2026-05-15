@@ -6,7 +6,7 @@ const Footer = () => {
 
   return (
     <footer className="border-t">
-      <div className="w-full mx-auto max-w-screen-xl p-6 md:flex md:items-center md:justify-between">
+      <div className="w-full mx-auto max-w-7xl p-6 md:flex md:items-center md:justify-between">
         <span className="text-sm text-body sm:text-center">
           {t('copyright', { year: currentYear, company: t('companyName') })}
         </span>
@@ -14,10 +14,20 @@ const Footer = () => {
           <li>
             <a href="/privacy-policy" className="hover:underline me-4 md:me-6">{t('privacyPolicy')}</a>
           </li>
+
+          <li>
+            <a href="/cookie-policy" className="hover:underline me-4 md:me-6">{t('cookiePolicy')}</a>
+          </li>
           
           <li>
-            <a href="#" className="hover:underline me-4 md:me-6">{t('contact')}</a>
+            <a href="/terms-of-service" className="hover:underline me-4 md:me-6">{t('termsOfService')}</a>
           </li>
+
+          <li>
+            <a href="/contact" className="hover:underline me-4 md:me-6">{t('contact')}</a>
+          </li>
+        
+         
         </ul>
       </div>
     </footer>

@@ -38,7 +38,7 @@ const SingleBookComponent = ({
         <div className="m-5">
           <img
             src={imageSrc}
-            alt={`Cover of ${book.book_title}`}
+            alt={book.book_title ? `${t('bookCoverAlt')} ${book.book_title}` : t('bookCoverPlaceholder')}
             className="rounded-lg shadow-md max-h-125 min-h-100"
             onLoad={handleImageLoad}
             onError={handleImageError}
@@ -106,13 +106,13 @@ const SingleBookComponent = ({
                   >
                     {hasBook ? (
                       <div className="flex">
-                        <Check />
-                        <span>{t('singleBook_inCollection')}</span>
+                        <Check aria-hidden="true" />
+                        <span>{t('singleBook_inCollectionYes')}</span>
                       </div>
                     ) : (
                       <div className="flex">
-                        <X />
-                        <span>{t('singleBook_inCollection')}</span>
+                        <X aria-hidden="true" />
+                        <span>{t('singleBook_inCollectionNo')}</span>
                       </div>
                     )}
                   </div>

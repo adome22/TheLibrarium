@@ -124,13 +124,13 @@ const SettingsComponent = () => {
   return (
     <div>
       {message.text && (
-        <div className={`mb-4 p-3 rounded-md mx-10 mt-5 ${message.type === "success" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>
+        <div role="alert" className={`mb-4 p-3 rounded-md mx-10 mt-5 ${message.type === "success" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>
           {message.text}
         </div>
       )}
 
 
-      <div className="m-10 flex justify-evenly flex-col md:flex-row gap-10">
+      <div aria-hidden={deleteModalOpen ? "true" : undefined} className="m-10 flex justify-evenly flex-col md:flex-row gap-10">
 
         <div className="grid gap-6">
           <div>
@@ -148,7 +148,7 @@ const SettingsComponent = () => {
                 required
               />
             </div>
-            <p className="mt-1 text-sm text-gray-400">
+            <p className="mt-1 text-sm text-gray-600">
               {t('settings_currentUsername', { username: user?.username })}
             </p>
             <button
@@ -167,6 +167,9 @@ const SettingsComponent = () => {
             </label>
             <div className="grid gap-3 max-w-md">
               <div className="flex flex-col gap-3">
+                <label htmlFor="currentPasswordInput" className="block mb-2.5 text-xl font-bold text-black dark:text-white">
+                  {t('settings_currentPasswordLabel')}
+                </label>
                 <input
                   type="password"
                   id="currentPasswordInput"
@@ -176,6 +179,9 @@ const SettingsComponent = () => {
                   placeholder={t('settings_currentPasswordPlaceholder')}
                   required
                 />
+                <label htmlFor="passwordInput" className="block mb-2.5 text-xl font-bold text-black dark:text-white">
+                  {t('settings_passwordTitle')}
+                </label>
                 <input
                   type="password"
                   id="passwordInput"
@@ -185,6 +191,9 @@ const SettingsComponent = () => {
                   placeholder={t('settings_passwordPlaceholder')}
                   required
                 />
+                <label htmlFor="confirmPasswordInput" className="block mb-2.5 text-xl font-bold text-black dark:text-white">
+                  {t('settings_confirmPasswordLabel')}
+                </label>
                 <input
                   type="password"
                   value={confirmPassword}
@@ -205,7 +214,7 @@ const SettingsComponent = () => {
             </button>
           </div>
         </div>
-        {/* Delete modal */}
+
         <div className="space-y-2 flex flex-col justify-center md:justify-end items-center md:items-end">
           <div className="flex flex-col space-y-2 items-center md:items-end">
             <h2 className="text-xl font-bold text-black dark:text-white w-full md:max-w-1/2">
@@ -233,6 +242,9 @@ const SettingsComponent = () => {
                   type="button"
                   onClick={() => { setDeleteModalOpen(false); }}
                   disabled={deleting}
+                  aria-modal="true"
+                  aria-labelledby="delete-modal-title"
+                  tabIndex={-1}
                   className="absolute top-3 end-2.5 text-gray-500 dark:text-gray-400 bg-transparent hover:bg-gray-200 dark:hover:bg-gray-600 hover:text-gray-900 dark:hover:text-white rounded-lg text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
                 >
                   <svg className="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -246,7 +258,7 @@ const SettingsComponent = () => {
                   <svg className="mx-auto mb-4 text-gray-400 dark:text-gray-500 w-12 h-12" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 13V8m0 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                   </svg>
-                  <h3 className="mb-6 text-gray-800 dark:text-gray-200 text-base font-medium">
+                  <h3 id="delete-modal-title" className="mb-6 text-gray-800 dark:text-gray-200 text-base font-medium">
                     {t('settings_deleteAccountConfirmDescription')}
                   </h3>
 

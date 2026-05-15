@@ -59,6 +59,7 @@ const UserDropdown = () => {
         ref={buttonRef}
         type="button"
         onClick={toggleDropdown}
+        aria-label={t('userDropdown_openMenu')} 
         className="flex items-center justify-center w-10 h-10 rounded-lg cursor-pointer "
         aria-expanded={isDropdownOpen}
         aria-haspopup="true"
@@ -70,6 +71,7 @@ const UserDropdown = () => {
       {isDropdownOpen && (
         <div
           ref={dropdownRef}
+          aria-label={t('userDropdown_menuLabel')}
           className="absolute z-100 right-0 top-20 w-48 text-black dark:text-white bg-white dark:bg-black border-black dark:border-white border rounded-lg shadow-lg"
         >
           <div className="px-4 py-3 border-b  border-default-medium text-sm text-heading">
@@ -79,6 +81,7 @@ const UserDropdown = () => {
             <li>
               <a
                 href="/dashboard"
+                role="menuitem"
                 onClick={() => setIsDropdownOpen(false)}
                 className="block w-full py-4 pl-4 dark:hover:bg-slate-800 border-b hover:bg-gray-200 transition-colors"
               >

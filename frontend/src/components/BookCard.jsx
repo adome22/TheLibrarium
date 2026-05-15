@@ -28,10 +28,11 @@ const BookCard = ({ book, onClick }) => {
   };
 
   return (
-    <div
+    <article
       className="max-w-100 border border-black dark:border-white rounded-lg mx-5 my-10 hover:scale-105 duration-300 cursor-pointer shadow-lg shadow-[rgba(0,0,15)0.5]"
       onClick={handleClick}
     >
+      
       <div className="h-64 overflow-hidden rounded-t-lg">
         <img
           className="w-full h-full object-cover opacity-80"
@@ -42,9 +43,9 @@ const BookCard = ({ book, onClick }) => {
       </div>
 
       <div className="p-4">
-        <h5 className="mb-2 text-lg font-bold tracking-tight text-gray-900 dark:text-white line-clamp-2">
+        <h2 className="mb-2 text-lg font-bold tracking-tight text-gray-900 dark:text-white line-clamp-2">
           {book.book_title}
-        </h5>
+        </h2>
         <p className="font-normal text-gray-700 dark:text-gray-400 mb-1">
           {book.book_author || t('bookCard_unknownAuthor')}
         </p>
@@ -57,7 +58,7 @@ const BookCard = ({ book, onClick }) => {
           </p>
         )}
       </div>
-    </div>
+    </article>
   );
 };
 

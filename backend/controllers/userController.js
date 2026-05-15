@@ -33,9 +33,9 @@ export const updateUsername = async (req, res) => {
         );
         // Error for user not found
         if (userResult.rows.length === 0) {
-            return res.status(404).json({ message: "User not found"})
+            return res.status(404).json({ message: "User not found" })
         }
-       
+
         // Success message as JSON
         res.json({
             success: true,
@@ -43,8 +43,6 @@ export const updateUsername = async (req, res) => {
             user: userResult.rows[0],
         });
     } catch (error) {
-        // Logging the full error to the server console
-        console.error("Username update error", error);
         // Sending a generic 500 error to the client.
         res.status(500).json({ message: "Server error updating username" });
     }
@@ -88,15 +86,14 @@ export const updatePassword = async (req, res) => {
                     message: "Current password is incorrect"
                 });
             }
+            // Hash the password
+            const hashedPassword = await bcrypt.hash(password, 12);
+
+            // Update the old password_hash with a new password
+            await pool.query(
+                "UPDATE users SET password_hash = $1 WHERE id = $2",
+                [hashedPassword, userId]);
         }
-        // Hash the password
-        const hashedPassword = await bcrypt.hash(password, 12);
-        
-        // Update the old password_hash with a new password
-        await pool.query(
-            "UPDATE users SET password_hash = $1 WHERE id = $2",
-            [hashedPassword, userId]
-        );
 
         // Success message
         res.json({
@@ -104,10 +101,8 @@ export const updatePassword = async (req, res) => {
             message: "Password updated successfully",
         });
     } catch (error) {
-        // Logging the full error to the server console
-        console.error("Password update error:", error);
         // Sending a generic 500 error to the client.
-        res.status(500).json({ message: "Server error updating password"});
+        res.status(500).json({ message: "Server error updating password" });
     }
 }
 
@@ -135,10 +130,9 @@ export const deleteUserAndData = async (req, res) => {
             success: true,
             message: "Your account and all related data (collection books) have been permanently deleted.",
         })
-    } catch(error) {
+    } catch (error) {
         await client.query("ROLLBACK");
-        console.error("Account deletion error", error);
-        return res.status(500).json({ message: "Server error during account deletion."});
+        return res.status(500).json({ message: "Server error during account deletion." });
     } finally {
         client.release();
     }
