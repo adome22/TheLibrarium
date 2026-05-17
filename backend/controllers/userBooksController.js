@@ -26,7 +26,7 @@ export const getUserBooks = async (req, res) => {
     searchConditions.push(`ub.user_id = $1`);
 
     // If q is provided
-    if (q && q < 100) {
+    if (q && q.length < 100) {
       // Pushing matching columns to search conditions array. 
       // QueryParams.length + 1 is used, because the user id is in the search conditions array.
       searchConditions.push(`
