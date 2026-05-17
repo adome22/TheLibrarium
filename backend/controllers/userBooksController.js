@@ -26,7 +26,7 @@ export const getUserBooks = async (req, res) => {
     searchConditions.push(`ub.user_id = $1`);
 
     // If q is provided
-    if (q) {
+    if (q && q < 100) {
       // Pushing matching columns to search conditions array. 
       // QueryParams.length + 1 is used, because the user id is in the search conditions array.
       searchConditions.push(`
@@ -77,7 +77,7 @@ export const getUserBooks = async (req, res) => {
 
     // Combining search parameters with limit and offset
     // Using the spread operator to keep things cleaner.
-    // The spread operator expands the queryParams array into it's individual elements.
+    // The spread operator expands the queryParams array into individual elements.
     const booksParams = [...queryParams, limit, offset];
     // Using the booksQuery and booksParams to query from the database.
     const booksResult = await pool.query(userBooksQuery, booksParams);

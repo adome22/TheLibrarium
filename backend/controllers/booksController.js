@@ -21,7 +21,7 @@ export const getBooks = async (req, res) => {
     const queryParams = [];
 
     // if q is provided
-    if (q && q.length > 100) {
+    if (q && q.length < 100) {
       // Pushing matching columns to search conditions array. 
       // PostgreSQL's full-text search via search_vector and plainto_tsquery, for more advanced matching
       searchConditions.push(`
