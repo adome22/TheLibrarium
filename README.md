@@ -5,7 +5,9 @@ This project is a part of my vocational qualification in information and communi
 
 **Live-demo:** https://the-librarium.vercel.app/ (backend takes some time to fire up due to Render's free version. Sit tight.)
 
-**Database:** PostgreSQL (Neon)
+**Database:** PostgreSQL (Neon) https://neon.com/
+
+**Book data:** https://www.kaggle.com/code/fahadmehfoooz/book-recommendation-system/input
 
 ## Features
 - User authentication with JWT, stored in httpOnly cookies and bcrypt password hashing.
