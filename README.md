@@ -4,6 +4,7 @@ Full stack Web Application for managing a personal book collection. Built with P
 This project is a part of my vocational qualification in information and communications technology and the scope has been kept to match the requirements of that level, with a bit of more complexity than required, purely to challenge myself.
 
 **Live-demo:** https://the-librarium.vercel.app/ (backend takes some time to fire up due to Render's free version. Sit tight.)
+
 **Database:** PostgreSQL (Neon)
 
 ## Features
