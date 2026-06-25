@@ -62,6 +62,12 @@ export const updatePassword = async (req, res) => {
             });
         }
 
+        if (!currentPassword) {
+            return res.status(400).json({
+                message: "Current password is required"
+            })
+        }
+
         // Selecting user's password_hash
         const userResult = await pool.query(
             "SELECT password_hash FROM users WHERE id = $1",
@@ -73,14 +79,17 @@ export const updatePassword = async (req, res) => {
             return res.status(404).json({ message: "User not found" });
         }
 
+    
         // Check if current password matches
         if (currentPassword) {
-            //
+            
+            // compare currentPassword with password hash
             const isValidPassword = await bcrypt.compare(
                 currentPassword,
                 userResult.rows[0].password_hash
             );
 
+            // Returns an error if the currentPassword does not match with the password_hash
             if (!isValidPassword) {
                 return res.status(401).json({
                     message: "Current password is incorrect"
@@ -93,13 +102,13 @@ export const updatePassword = async (req, res) => {
             await pool.query(
                 "UPDATE users SET password_hash = $1 WHERE id = $2",
                 [hashedPassword, userId]);
-        }
 
-        // Success message
-        res.json({
-            success: true,
-            message: "Password updated successfully",
-        });
+            // Success message
+            res.json({
+                success: true,
+                message: "Password updated successfully",
+            });
+        }
     } catch (error) {
         // Sending a generic 500 error to the client.
         res.status(500).json({ message: "Server error updating password" });
@@ -107,10 +116,13 @@ export const updatePassword = async (req, res) => {
 }
 
 export const deleteUserAndData = async (req, res) => {
+    // Get the userId from the request user object
     const userId = req.user.userId;
 
+    // establish a single connection to pool
     const client = await pool.connect();
     try {
+        // Begin the transaction (if the transaction fails, rollback)
         await client.query("BEGIN");
 
         await client.query("DELETE FROM user_books WHERE user_id = $1", [userId]);
@@ -119,6 +131,7 @@ export const deleteUserAndData = async (req, res) => {
 
         await client.query("COMMIT");
 
+        // Clear cookie
         res.clearCookie("token", {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
@@ -131,9 +144,11 @@ export const deleteUserAndData = async (req, res) => {
             message: "Your account and all related data (collection books) have been permanently deleted.",
         })
     } catch (error) {
+        // Rollback the completed queries in the case some of them failed
         await client.query("ROLLBACK");
         return res.status(500).json({ message: "Server error during account deletion." });
     } finally {
+        // release the single connection
         client.release();
     }
 }

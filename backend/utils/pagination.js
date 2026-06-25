@@ -18,7 +18,7 @@ export function buildPagination(page = 1, limit = 10, maxLimit = 100) {
 
 export function buildPaginationResponse(data, total, page, limit) {
     // Rounding up ensures that total_pages covers all items
-    // If the last pa is not full
+    // If the last page is not full
     const totalPages = Math.ceil(total / limit);
 
     return {

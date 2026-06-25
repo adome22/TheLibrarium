@@ -38,9 +38,6 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
 })
 
-// Applies the request limiter rate limit globally.
-app.use(requestLimiter);
-
 // CORS configuration, allowing only specific frontend origins.
 app.use(
   cors({
@@ -52,12 +49,17 @@ app.use(
     credentials: true // Enables cross-origin cookie sharing
   })
 );
+
 // Parsing incoming JSON requests.
 app.use(express.json());
 
+
+// Applies the request limiter rate limit globally.
+app.use(requestLimiter);
+
 // Applies stricter auth limiter rate limit to login and register routes.
-app.use('/api/login', authLimiter);
-app.use('/api/register', authLimiter);
+app.use('/api/auth/login', authLimiter);
+app.use('/api/auth/register', authLimiter);
 
 // Mounts all API routes under /api.
 app.use("/api", apiRoutes);

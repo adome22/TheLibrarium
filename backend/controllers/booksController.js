@@ -19,6 +19,7 @@ export const getBooks = async (req, res) => {
     // Initializing search arrays and params for WHERE clause and parameter values
     const searchConditions = [];
     const queryParams = [];
+    
 
     // if q is provided
     if (q && q.length < 100) {
@@ -33,10 +34,11 @@ export const getBooks = async (req, res) => {
         search_vector @@ plainto_tsquery('english', $1))
       `);
       // Pushing the query parameters to the queryParams array.
-      queryParams.push(`%${q}%`);
+      queryParams.push(`%${q}%`)
     }
 
     // Building the final WHERE clause by joining conditions with AND (or not, if there aren't any conditions).
+  
     const whereClause =
       searchConditions.length > 0
         ? `WHERE ${searchConditions.join(" AND ")}`
@@ -80,7 +82,7 @@ export const getBooks = async (req, res) => {
   } catch (error) {
     // Sending a generic 500 error to the client.
     res.status(500).json({
-      error: "Internal server error"
+      error: ("Internal server error", error),
     });
   }
 };

@@ -12,7 +12,6 @@ export const register = async (req, res) => {
             return res.status(400).json({ error: "Username and password required"});
         }
         
-
         // password length validation
         if (password.length < 8) {
             return res.status(400).json({ error: "Password must be at least 8 characters long" });
@@ -61,9 +60,8 @@ export const register = async (req, res) => {
             message: "User created successfully",
             user: newUser.rows[0]
         });
-           
+
     } catch (error) {
-        console.error("Registration error:" , error);
         res.status(500).json({ error: "Internal server error" });
     }
 }
