@@ -14,7 +14,7 @@
     "de": "Deutsch",
     "it": "Italiano",
     "pt": "Português",
-    "fi": "Suomi"
+    "fi": "Finnish"
   },
   "dashboard": "Dashboard",
   "changeTheme": "Change theme",
@@ -84,6 +84,7 @@
   "settings_confirmPasswordLabel": "Confirm new password",
   "settings_currentPasswordPlaceholder": "Enter your current password",
   "settings_passwordPlaceholder": "Enter new password",
+  "settings_EnterNewPasswordTitle": "Enter a new password",
   "settings_confirmPasswordPlaceholder": "Confirm new password",
   "settings_errorUsernameEmpty": "Username cannot be empty",
   "settings_successUsername": "Username updated successfully",
@@ -139,5 +140,9 @@
   "cookiePolicy":"Cookie Policy",
   "loading": "Loading...",
   "pagination_nav_top": "Top page navigation",
-  "pagination_nav_bottom": "Bottom page navigation"
+  "pagination_nav_bottom": "Bottom page navigation",
+  "commonError": "Error",
+  "contactMe":"Contact Me",
+  "phoneNum":"Phone Number",
+  "email":"Email"
 }
