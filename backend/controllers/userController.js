@@ -131,7 +131,7 @@ export const deleteUserAndData = async (req, res) => {
 
         await client.query("COMMIT");
 
-        // Clear cookie
+        // Clears cookie
         res.clearCookie("token", {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",

@@ -82,7 +82,7 @@ export const getBooks = async (req, res) => {
   } catch (error) {
     // Sending a generic 500 error to the client.
     res.status(500).json({
-      error: ("Internal server error", error),
+      error: "Internal server error",
     });
   }
 };
