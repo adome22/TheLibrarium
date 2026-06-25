@@ -36,7 +36,7 @@ const SingleBookPage = () => {
         {
           method: "POST",
           credentials: 'include',
-          headers: {"Content-Type": "application/json"},
+          headers: { "Content-Type": "application/json" },
         }
       );
 
@@ -45,7 +45,7 @@ const SingleBookPage = () => {
         navigate("/sign-in");
         return;
       }
-      
+
       if (response.status === 409) {
         setHasBook(true);
         return;
@@ -74,7 +74,7 @@ const SingleBookPage = () => {
         {
           method: "DELETE",
           credentials: 'include',
-          headers: { "Content-Type": "application/json"},
+          headers: { "Content-Type": "application/json" },
         }
       );
 
@@ -122,13 +122,11 @@ const SingleBookPage = () => {
   }, [isbn, API_URL]);
 
   if (loading) return <div className="text-center p-8">{t('singleBook_loading')}</div>;
-  if (error)
-    return <div className="text-center p-8 text-red-500">{t('errorLabel')} {error}</div>;
-  if (!book) return <div className="text-center p-8">{t('singleBook_notFound')}</div>;
 
   return (
     <div className="min-h-screen bg-white dark:bg-black">
       <Header />
+
 
       <main className="container mx-auto sm:w-lg ">
         <div className="py-10">
@@ -140,6 +138,13 @@ const SingleBookPage = () => {
           </button>
         </div>
 
+        {error && (
+          <div className="container mx-auto">
+            <div role="alert" className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+              {t('errorLabel')} {error}
+            </div>
+          </div>
+        )}
 
         <div className="mb-10" data-testid="book-content">
           <SingleBookComponent

@@ -180,7 +180,7 @@ const SettingsComponent = () => {
                   required
                 />
                 <label htmlFor="passwordInput" className="block mb-2.5 text-xl font-bold text-black dark:text-white">
-                  {t('settings_passwordTitle')}
+                  {t('settings_EnterNewPasswordTitle')}
                 </label>
                 <input
                   type="password"
@@ -237,12 +237,12 @@ const SettingsComponent = () => {
         {deleteModalOpen && (
           <div className="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 flex justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
             <div className="relative p-4 w-full max-w-md max-h-full">
-              <div className="relative bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm p-4 md:p-6">
+              <div className="relative bg-white dark:bg-black border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm p-4 md:p-6">
                 <button
                   type="button"
                   onClick={() => { setDeleteModalOpen(false); }}
                   disabled={deleting}
-                  aria-modal="true"
+                  aria-modal="true"s
                   aria-labelledby="delete-modal-title"
                   tabIndex={-1}
                   className="absolute top-3 end-2.5 text-gray-500 dark:text-gray-400 bg-transparent hover:bg-gray-200 dark:hover:bg-gray-600 hover:text-gray-900 dark:hover:text-white rounded-lg text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"

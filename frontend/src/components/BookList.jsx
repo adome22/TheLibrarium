@@ -33,9 +33,8 @@ const BookList = () => {
       const book = await response.json();
       setBooks(book.data || []);
       setPagination(book.pagination || null);
-    } catch (err) {
-      setError(err.message);
-      console.error('Error fetching books:', err);
+    } catch (error) {
+      setError(error.message);
     } finally {
       setLoading(false);
     }
@@ -73,7 +72,6 @@ const BookList = () => {
             currentPage={currentPage}
             totalPages={pagination.total_pages}
             onPageChange={handlePageChange}
-            ariaLabel={t('pagination_nav_top')}
           />
         </div>
         )}
@@ -137,7 +135,6 @@ const BookList = () => {
             currentPage={currentPage}
             totalPages={pagination.total_pages}
             onPageChange={handlePageChange}
-            ariaLabel={t('pagination_nav_bottom')}
           />
         </div>
       )}

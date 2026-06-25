@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 export function PaginationComp({ currentPage = 1, totalPages = 99, onPageChange, ariaLabel}) {
   const { t } = useTranslation();
 
-  const AriaLabelVal = ariaLabel || t("pagination_nav");
 
   const handlePrevious = () => {
     if (currentPage > 1) onPageChange(currentPage - 1);

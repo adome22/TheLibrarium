@@ -26,10 +26,12 @@ const SignUpComponent = () => {
 
     if (password.length < 8) {
       setError(t('signUp_errorPasswordMinLength'));
+      return;
     }
 
     if (username.length < 3) {
       setError(t('signUp_errorUsernameMinLength'));
+      return;
     }
 
     setLoading(true);

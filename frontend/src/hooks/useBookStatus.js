@@ -15,24 +15,21 @@ export const useBookStatus = (isbn) => {
             const response = await fetch(
                 `${API_URL}/api/user/books/${encodeURIComponent(isbn)}`,
                 {
-                    credentials: 'include', 
-                    headers: { "Content-Type": "application/json"},
+                    credentials: 'include',
+                    headers: { "Content-Type": "application/json" },
                 }
             );
 
             if (response.ok) {
                 const data = await response.json();
-                setTimeout(() => {
-                    setHasBook(data.hasBook);
-                    setIsCheckingBookStatus(false);
-                }, 500);
+
+                setHasBook(data.hasBook);
+                setIsCheckingBookStatus(false);
+
             }
         } catch (error) {
-            console.error("Error checking book status", error);
-            setTimeout(() => {
-                setHasBook(false);
-                setIsCheckingBookStatus(false);
-            }, 500);
+            setHasBook(false);
+            setIsCheckingBookStatus(false);
         }
     }, [isbn, API_URL]);
 

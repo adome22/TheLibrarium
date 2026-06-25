@@ -1,22 +1,25 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-const languages = [
-  { code: 'en', name: 'English', flag: '🇬🇧' },
-  { code: 'es', name: 'Español', flag: '🇪🇸' },
-  { code: 'fr', name: 'Français', flag: '🇫🇷' },
-  { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
-  { code: 'it', name: 'Italiano', flag: '🇮🇹' },
-  { code: 'pt', name: 'Português', flag: '🇵🇹' },
-  { code: 'fi', name: 'Suomi', flag: '🇫🇮' }
-];
+const languageCodes = ['en', 'es', 'fr', 'de', 'it', 'pt', 'fi'];
+const flags = {
+  en: '🇬🇧',
+  es: '🇪🇸',
+  fr: '🇫🇷',
+  de: '🇩🇪',
+  it: '🇮🇹',
+  pt: '🇵🇹',
+  fi: '🇫🇮'
+};
+
 
 const LanguageSwitcher = () => {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  const currentLanguage = languages.find(lang => lang.code === i18n.language) || languages[0];
+  const currentLanguageCode = i18n.language || 'en';
+  const currentFlag = flags[currentLanguageCode] || flags.en;
 
   const changeLanguage = (code) => {
     i18n.changeLanguage(code);
@@ -38,9 +41,12 @@ const LanguageSwitcher = () => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-1 text-2xl hover:text-gray-600 dark:hover:text-gray-300 transition"
+        aria-label={t('languageSwitcher_buttonLabel', {
+          language: t(`languageNames.${currentLanguageCode}`)
+        })}
       >
-        <span>{currentLanguage.flag}</span>
-        <span className="text-sm font-medium uppercase">{currentLanguage.code}</span>
+        <span>{currentFlag}</span>
+        <span className="text-sm font-medium uppercase">{currentLanguageCode}</span>
         <svg
           className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
           fill="none"
@@ -53,16 +59,15 @@ const LanguageSwitcher = () => {
 
       {isOpen && (
         <div className="absolute right-0 mt-2 w-40 bg-white dark:bg-black border border-black dark:border-white rounded-lg shadow-lg z-50">
-          {languages.map((lang) => (
+          {languageCodes.map((code) => (
             <button
-              key={lang.code}
-              onClick={() => changeLanguage(lang.code)}
-              className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2 first:rounded-t-lg last:rounded-b-lg  ${
-                i18n.language === lang.code ? 'bg-gray-100 dark:bg-gray-800 font-medium' : ''
-              }`}
+              key={code}
+              onClick={() => changeLanguage(code)}
+              className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2 first:rounded-t-lg last:rounded-b-lg  ${i18n.language === code ? 'bg-gray-100 dark:bg-gray-800 font-medium' : ''
+                }`}
             >
-              <span>{lang.flag}</span>
-              <span>{lang.name}</span>
+              <span>{flags[code]}</span>
+              <span>{t(`languageNames.${code}`)}</span>
             </button>
           ))}
         </div>

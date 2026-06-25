@@ -58,7 +58,6 @@ const UserBookList = () => {
 
     } catch (err) {
       setError(err.message);
-      console.error('Error fetching books:', err);
     } finally {
       setLoading(false);
     }
@@ -104,7 +103,7 @@ const UserBookList = () => {
 
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-          {t('common.error')}: {error}    {/* we haven't added common.error yet – see note below */}
+          {t('commonError')}: {error}
         </div>
       )}
 
