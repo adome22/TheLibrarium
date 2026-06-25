@@ -95,4 +95,8 @@ CREATE INDEX "idx_books_search" ON "books" USING GIN ("search_vector");
 - Passwords are hashed using bcrypt (12 salt rounds)
 - JWT tokens are stored in httpOnly cookies (Secure and SameSite configured per environment).
 - Rate limiting: stricter limits for authentication routes to prevent brute-force attacks (more relaxed on other routes).
+<<<<<<< HEAD
 - Account deletion uses a database transaction (BEGIN/COMMIT/ROLLBACK) to ensure data integrity (if one of the actions fails, no harm is done)
+=======
+- Account deletion uses a database transaction (BEGIN/COMMIT/ROLLBACK) to ensure data integrity (if one of the actions fails, no harm is done)
+>>>>>>> d605ff1b904fe2ef14a73b4039e58ffc1e041196
