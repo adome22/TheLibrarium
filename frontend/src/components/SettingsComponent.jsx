@@ -128,8 +128,7 @@ const SettingsComponent = () => {
           {message.text}
         </div>
       )}
-
-
+      
       <div aria-hidden={deleteModalOpen ? "true" : undefined} className="m-10 flex justify-evenly flex-col md:flex-row gap-10">
 
         <div className="grid gap-6">
